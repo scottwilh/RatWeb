@@ -122,10 +122,12 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .post-author-wrap { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; min-width: 0; }
 .post-author { font-size: 11px; color: var(--text-soft); font-weight: bold; cursor: pointer; }
 .post-author:hover { color: var(--text-accent); text-decoration: underline; }
+.verified-badge { display: inline-flex; align-items: center; justify-content: center; background: #1da1f2; color: #fff; border: 1.5px solid var(--border); border-radius: 50%; width: 14px; height: 14px; font-size: 9px; font-weight: bold; line-height: 1; flex-shrink: 0; }
 .post-time { font-size: 9.5px; color: var(--text-muted); font-weight: normal; }
 .post-options-btn { background: none; border: none; font-size: 18px; font-weight: bold; cursor: pointer; padding: 0 4px; line-height: 1; color: var(--text); }
-.options-menu { display: none; position: absolute; right: 8px; top: 25px; background: var(--bg-card); border: 2px solid var(--border); border-radius: 6px; z-index: 10; }
+.options-menu { display: none; position: absolute; right: 8px; top: 25px; background: var(--bg-card); border: 2px solid var(--border); border-radius: 6px; z-index: 10; min-width: 120px; }
 .options-menu button { display: block; width: 100%; padding: 6px 10px; border: none; background: none; text-align: left; font-size: 11px; cursor: pointer; font-family: inherit; color: var(--text); }
+.options-menu button:hover { background: var(--stat-bg); }
 .post-content { font-size: 12px; color: var(--text); line-height: 1.3; word-break: break-word; }
 .post-media { margin-top: 6px; max-width: 100%; max-height: 400px; border: 2px solid var(--border); border-radius: 8px; display: block; cursor: pointer; object-fit: contain; }
 .post-actions { display: flex; gap: 12px; margin-top: 6px; font-size: 11px; font-weight: bold; color: var(--text); }
@@ -167,16 +169,19 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .polaroid-caption { font-size: 10px; font-weight: bold; margin-top: 4px; text-align: center; word-break: break-word; color: var(--text); }
 .polaroid-tag { font-size: 8px; background: var(--bg-tag); border: 1px solid var(--border); border-radius: 4px; padding: 1px 4px; margin-top: 2px; color: var(--text); }
 .polaroid-delete-btn { position: absolute; top: 4px; right: 4px; background: var(--danger); color: #fff; border: 1.5px solid var(--border); border-radius: 50%; width: 20px; height: 20px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; z-index: 2; }
+.polaroid-report-btn { position: absolute; top: 4px; left: 4px; background: #d9a441; color: #fff; border: 1.5px solid var(--border); border-radius: 50%; width: 20px; height: 20px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; z-index: 2; }
 .polaroid-like-btn { font-size: 10px; font-weight: bold; margin-top: 4px; cursor: pointer; user-select: none; color: var(--text); transition: transform 0.15s; }
 .polaroid-like-btn:active { transform: scale(1.3); }
 .polaroid-like-btn.liked { color: var(--primary); }
 .visibility-selector { display: flex; gap: 10px; font-size: 11px; font-weight: bold; align-items: center; color: var(--text); flex-wrap: wrap; }
 .visibility-selector label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
 
-.profile-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-shrink: 0; }
+.profile-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+.profile-top-bar-right { display: flex; gap: 6px; align-items: center; }
 .profile-block-btn { background: var(--danger); color: #fff; border: 2px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: inherit; box-shadow: 2px 2px 0 var(--border); transition: transform 0.1s; }
 .profile-block-btn:active { transform: scale(0.95); }
 .profile-block-btn.unblock { background: var(--bg-nav); color: var(--text); }
+.profile-report-btn { background: #d9a441; color: #fff; border: 2px solid var(--border); border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: inherit; box-shadow: 2px 2px 0 var(--border); }
 
 .profile-card { background-color: var(--bg-card); border: 2px solid var(--border); border-radius: 14px; display: flex; flex-direction: column; width: 100%; min-width: 0; overflow: visible; position: relative; }
 .profile-banner { height: 100px; min-height: 100px; max-height: 100px; flex-shrink: 0; background-color: var(--primary); background-size: cover; background-position: center; border-bottom: 2px solid var(--border); position: relative; width: 100%; border-top-left-radius: 12px; border-top-right-radius: 12px; overflow: hidden; }
@@ -205,10 +210,58 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .profile-edit-box input { flex: 1; min-width: 100px; border: 1.5px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; font-family: inherit; background: var(--bg-input); color: var(--text); }
 .profile-cooldown-note { font-size: 9.5px; color: var(--text-muted); font-style: italic; min-height: 12px; margin-top: 2px; }
 
+.btn-request-verify { margin-top: 10px; background: #1da1f2; color: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 8px 12px; font-weight: bold; font-size: 12px; cursor: pointer; font-family: inherit; width: 100%; }
+.btn-request-verify:disabled { opacity: 0.6; cursor: not-allowed; background: var(--bg-nav); color: var(--text); }
+
 .blocked-banner { padding: 16px; background: var(--bg-reply); border: 2px dashed var(--danger); border-radius: 12px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
 .blocked-banner .blocked-icon { font-size: 32px; }
 .blocked-banner .blocked-title { font-size: 14px; font-weight: bold; color: var(--text); }
 .blocked-banner .blocked-sub { font-size: 11px; color: var(--text-muted); }
+
+/* ===== SUSPENSION / BAN BANNERS ===== */
+.suspension-banner { background: #d9a441; color: #1a1418; border-bottom: 3px solid var(--border); padding: 8px 12px; font-size: 11px; font-weight: bold; text-align: center; flex-shrink: 0; display: none; }
+.suspension-banner.show { display: block; }
+.ban-overlay { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background: var(--bg); z-index: 99990; justify-content: center; align-items: center; padding: 20px; text-align: center; }
+.ban-overlay.show { display: flex; }
+.ban-card { background: var(--bg-card); border: 3px solid var(--danger); border-radius: 16px; padding: 26px 20px; max-width: 380px; display: flex; flex-direction: column; gap: 12px; align-items: center; box-shadow: 4px 4px 0 var(--border); }
+.ban-icon { font-size: 40px; }
+.ban-title { font-size: 18px; font-weight: bold; color: var(--danger); font-family: 'Georgia', serif; font-style: italic; }
+.ban-reason { font-size: 12px; color: var(--text-soft); }
+
+/* ===== ADMIN PANEL ===== */
+.admin-tabs { display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0; padding-bottom: 2px; }
+.admin-tab { background: var(--bg-card); color: var(--text); border: 2px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.admin-tab.active { background: var(--primary); color: #fff; }
+.admin-content { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 10px; }
+.admin-item { background: var(--bg-card); border: 2px solid var(--border); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.admin-item-row { display: flex; gap: 8px; align-items: center; }
+.admin-item-avatar { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--border); object-fit: cover; flex-shrink: 0; }
+.admin-item-info { flex: 1; min-width: 0; }
+.admin-item-name { font-size: 12px; font-weight: bold; color: var(--text); word-break: break-word; }
+.admin-item-sub { font-size: 9.5px; color: var(--text-muted); word-break: break-word; }
+.admin-badge { display: inline-block; font-size: 9px; font-weight: bold; padding: 1px 5px; border-radius: 6px; border: 1px solid var(--border); margin-left: 4px; }
+.admin-badge.verified { background: #1da1f2; color: #fff; }
+.admin-badge.suspended { background: #d9a441; color: #1a1418; }
+.admin-badge.banned { background: var(--danger); color: #fff; }
+.admin-badge.admin { background: #6c3bb5; color: #fff; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.admin-btn { border: 2px solid var(--border); border-radius: 7px; padding: 4px 8px; font-size: 10px; font-weight: bold; cursor: pointer; font-family: inherit; background: var(--bg-nav); color: var(--text); }
+.admin-btn.verify { background: #1da1f2; color: #fff; }
+.admin-btn.suspend { background: #d9a441; color: #1a1418; }
+.admin-btn.ban { background: var(--danger); color: #fff; }
+.admin-btn.unban { background: var(--success); color: #fff; }
+.admin-btn.del { background: var(--danger); color: #fff; }
+.admin-section-title { font-size: 12px; font-weight: bold; color: var(--text-accent); margin-top: 4px; }
+.admin-empty { font-size: 11px; color: var(--text-muted); text-align: center; padding: 16px; }
+
+.modal-small-overlay { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background: rgba(0,0,0,0.8); z-index: 20005; justify-content: center; align-items: center; padding: 16px; }
+.modal-small-overlay.show { display: flex; }
+.modal-small-card { background: var(--bg-card); border: 3px solid var(--border); border-radius: 16px; padding: 18px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 10px; box-shadow: 4px 4px 0 var(--border); }
+.modal-small-title { font-size: 16px; font-weight: bold; color: var(--text-accent); font-family: 'Georgia', serif; font-style: italic; text-align: center; }
+.modal-small-card textarea, .modal-small-card select, .modal-small-card input { width: 100%; border: 2px solid var(--border-soft); border-radius: 8px; padding: 7px; font-size: 12px; outline: none; font-family: inherit; background: var(--bg-input); color: var(--text); }
+.modal-small-card textarea { height: 70px; resize: none; }
+.modal-small-btns { display: flex; gap: 8px; }
+.modal-small-btns button { flex: 1; padding: 9px; font-weight: bold; font-size: 12px; cursor: pointer; font-family: inherit; border-radius: 9px; border: 2px solid var(--border); }
 
 .hidden { display: none !important; }
 .modal-viewer { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background-color: rgba(0,0,0,0.9); z-index: 9999; justify-content: center; align-items: center; }
@@ -283,6 +336,15 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 </head>
 <body>
 
+<div id="banOverlay" class="ban-overlay">
+  <div class="ban-card">
+    <div class="ban-icon">⛔</div>
+    <div class="ban-title">Cuenta baneada permanentemente</div>
+    <div class="ban-reason" id="banReasonText"></div>
+    <button class="btn-primary" onclick="logoutUser()">Cerrar sesión</button>
+  </div>
+</div>
+
 <div id="loginOverlay" class="login-overlay">
 <div class="login-card">
 <button class="btn-icon-header" onclick="toggleTheme()" style="align-self: flex-end; margin-bottom: -10px;" title="Cambiar tema">🌙</button>
@@ -338,6 +400,8 @@ Iniciar sesión con Google
 </div>
 </header>
 
+<div id="suspensionBanner" class="suspension-banner"></div>
+
 <div class="search-results-dropdown" id="searchDropdown">
   <div class="search-results-tabs" id="searchTabs">
     <button class="search-tab active" data-tab="all" onclick="setSearchTab('all')">Todo</button>
@@ -354,6 +418,7 @@ Iniciar sesión con Google
 <div class="nav-btn active" id="btn-menu" onclick="showSection('menu')">Menú</div>
 <div class="nav-btn" id="btn-foros" onclick="showSection('foros')">Foros</div>
 <div class="nav-btn" id="btn-galeria" onclick="showSection('galeria')">Galería</div>
+<div class="nav-btn hidden" id="btn-admin" onclick="showSection('admin')">👑 Panel</div>
 </nav>
 <main>
 <div id="menu" class="section active">
@@ -433,7 +498,10 @@ Iniciar sesión con Google
 <div id="perfil" class="section">
   <div class="profile-top-bar">
     <button class="btn-back hidden" id="profileBackBtn" onclick="backFromUserProfile()">⬅ Volver</button>
-    <button id="profileBlockBtn" class="profile-block-btn hidden" onclick="toggleBlockUser()">🚫 Bloquear</button>
+    <div class="profile-top-bar-right">
+      <button id="profileReportBtn" class="profile-report-btn hidden" onclick="openReportModal('profile', viewingUserId)">🚨</button>
+      <button id="profileBlockBtn" class="profile-block-btn hidden" onclick="toggleBlockUser()">🚫 Bloquear</button>
+    </div>
   </div>
 
   <div class="profile-card">
@@ -451,6 +519,7 @@ Iniciar sesión con Google
     <div class="profile-info">
       <div class="profile-name-row">
         <span id="profileDisplayName" class="profile-display-name"></span>
+        <span id="profileVerifiedBadge" class="verified-badge hidden">✓</span>
         <span class="profile-edit-pencil hidden" id="editNamePencil" onclick="startEditName()" title="Editar nombre">✏️</span>
       </div>
       <div id="editNameBox" class="profile-edit-box hidden">
@@ -473,6 +542,9 @@ Iniciar sesión con Google
 
       <textarea id="profileBioInput" class="profile-bio-input" maxlength="150" placeholder="Cuéntanos sobre ti... 🐭" onblur="saveBio()"></textarea>
       <div id="profileBioDisplay" class="profile-bio-display hidden"></div>
+
+      <button id="requestVerifyBtn" class="btn-request-verify hidden" onclick="openVerifyModal()">✅ Pedir verificación</button>
+
       <div class="profile-stats-row">
         <div class="profile-stat-item"><strong id="statPosts">0</strong><span>Posts</span></div>
         <div class="profile-stat-item"><strong id="statGallery">0</strong><span>Fotos</span></div>
@@ -495,6 +567,16 @@ Iniciar sesión con Google
     <div class="blocked-title">Usuario bloqueado</div>
     <div class="blocked-sub">No ves su contenido ni su foto de perfil. Pulsa "🔓 Desbloquear" arriba a la derecha para volver a verlo.</div>
   </div>
+</div>
+
+<!-- ===== 👑 ADMIN PANEL ===== -->
+<div id="admin" class="section">
+  <div class="admin-tabs">
+    <button class="admin-tab active" data-atab="profiles" onclick="setAdminTab('profiles')">👥 Perfiles</button>
+    <button class="admin-tab" data-atab="verified" onclick="setAdminTab('verified')">✅ Verificados</button>
+    <button class="admin-tab" data-atab="reports" onclick="setAdminTab('reports')">🚨 Denuncias</button>
+  </div>
+  <div id="adminContent" class="admin-content"></div>
 </div>
 </main>
 </div>
@@ -519,6 +601,18 @@ Iniciar sesión con Google
     <div class="edit-forum-buttons">
       <button class="btn-cancel-edit" onclick="closeEditForum()">Cancelar</button>
       <button class="btn-save-edit" id="saveEditForumBtn" onclick="saveEditForum()">Guardar ✅</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL GENÉRICO PEQUEÑO (denuncias / verificación / suspensión) ===== -->
+<div id="smallModalOverlay" class="modal-small-overlay">
+  <div class="modal-small-card">
+    <div class="modal-small-title" id="smallModalTitle">...</div>
+    <div id="smallModalBody"></div>
+    <div class="modal-small-btns">
+      <button class="btn-back" id="smallModalCancel" onclick="closeSmallModal()">Cancelar</button>
+      <button class="btn-publish" id="smallModalOk" onclick="submitSmallModal()">Enviar</button>
     </div>
   </div>
 </div>
@@ -555,6 +649,9 @@ let forums = [];
 let gallery = [];
 let profilesCache = {};
 let blockedIds = new Set();
+let verificationRequests = [];
+let reportsList = [];
+let adminTab = 'profiles';
 let currentForumId = null;
 let editingForumId = null;
 let openRepliesBoxes = {};
@@ -569,12 +666,32 @@ let viewingUserId = null;
 let searchTab = 'all';
 let confirmResolver = null;
 let initialLoadDone = false;
+let smallModalSubmitHandler = null;
 
 function isBlocked(userId) { return blockedIds.has(String(userId)); }
 function isBlockedByHandle(handle) {
   if (!handle) return false;
   const entry = Object.values(profilesCache).find(function(p){ return p.username === handle; });
   return entry ? blockedIds.has(String(entry.id)) : false;
+}
+function isMineAdmin() { return !!(profile && profile.is_admin); }
+function isVerifiedUser(userId) {
+  const c = profilesCache[userId];
+  return !!(c && c.is_verified);
+}
+function isVerifiedHandle(handle) {
+  const entry = Object.values(profilesCache).find(function(p){ return p.username === handle; });
+  return !!(entry && entry.is_verified);
+}
+function amISuspended() {
+  if (!profile) return false;
+  return !!(profile.suspended_until && Number(profile.suspended_until) > Date.now());
+}
+function amIBanned() {
+  return !!(profile && profile.is_banned);
+}
+function isAdminProfileUsername(u) {
+  return String(u) === '@scottwilh';
 }
 
 // ======================== TOASTS ========================
@@ -618,7 +735,31 @@ document.getElementById('confirmOverlay').addEventListener('click', function(e){
   if (e.target === this) closeConfirm(false);
 });
 document.addEventListener('keydown', function(e){
-  if (e.key === 'Escape' && document.getElementById('confirmOverlay').classList.contains('show')) closeConfirm(false);
+  if (e.key === 'Escape') {
+    if (document.getElementById('confirmOverlay').classList.contains('show')) closeConfirm(false);
+    if (document.getElementById('smallModalOverlay').classList.contains('show')) closeSmallModal();
+  }
+});
+
+// ======================== SMALL MODAL ========================
+function openSmallModal(title, bodyHtml, okText, handler) {
+  document.getElementById('smallModalTitle').textContent = title;
+  document.getElementById('smallModalBody').innerHTML = bodyHtml;
+  document.getElementById('smallModalOk').textContent = okText || 'Enviar';
+  smallModalSubmitHandler = handler;
+  document.getElementById('smallModalOverlay').classList.add('show');
+}
+function closeSmallModal() {
+  document.getElementById('smallModalOverlay').classList.remove('show');
+  smallModalSubmitHandler = null;
+}
+function submitSmallModal() {
+  if (typeof smallModalSubmitHandler === 'function') {
+    smallModalSubmitHandler();
+  }
+}
+document.getElementById('smallModalOverlay').addEventListener('click', function(e){
+  if (e.target === this) closeSmallModal();
 });
 
 // ======================== TEMA ========================
@@ -687,13 +828,15 @@ function getAuthorInfo(post) {
     return {
       avatar_url: cached.avatar_url || post.avatar_url || '',
       display_name: cached.display_name || post.author_name || '',
-      username: cached.username || post.author_handle || ''
+      username: cached.username || post.author_handle || '',
+      is_verified: !!cached.is_verified
     };
   }
   return {
     avatar_url: post.avatar_url || '',
     display_name: post.author_name || '',
-    username: post.author_handle || ''
+    username: post.author_handle || '',
+    is_verified: false
   };
 }
 function shouldHideContent(userId) { return isBlocked(userId); }
@@ -763,6 +906,109 @@ async function toggleBlockUser() {
   renderForums();
   renderGallery();
   if (currentForumId) renderForumPosts();
+}
+
+// ======================== DENUNCIAS ========================
+function openReportModal(targetType, targetId, targetUserId, targetHandle) {
+  if (!session) return;
+  // targetId puede ser profileId si es perfil
+  let tUser = targetUserId;
+  let tHandle = targetHandle;
+  if (targetType === 'profile') {
+    tUser = targetId;
+    const c = profilesCache[targetId];
+    tHandle = c ? c.username : '';
+  }
+  const body =
+    '<select id="reportReasonSelect">' +
+      '<option value="Contenido explícito">🔞 Contenido explícito</option>' +
+      '<option value="Acoso / Bullying">😠 Acoso / Bullying</option>' +
+      '<option value="Spam">📢 Spam</option>' +
+      '<option value="Suplantación">🎭 Suplantación</option>' +
+      '<option value="Otro">❓ Otro</option>' +
+    '</select>' +
+    '<textarea id="reportReasonExtra" placeholder="Detalles adicionales (opcional)..." maxlength="200"></textarea>';
+  openSmallModal('🚨 Denunciar ' + (targetType === 'profile' ? 'perfil' : targetType), body, 'Enviar denuncia', async function(){
+    const reasonSel = document.getElementById('reportReasonSelect').value;
+    const extra = (document.getElementById('reportReasonExtra').value || '').trim();
+    const reasonFull = reasonSel + (extra ? ': ' + extra : '');
+    const { error } = await supabaseClient.from('reports').insert([{
+      reporter_id: session.user.id,
+      reporter_handle: profile.username,
+      target_type: targetType,
+      target_id: String(targetId),
+      target_user_id: tUser || null,
+      target_author_handle: tHandle || null,
+      reason: reasonFull,
+      status: 'pending',
+      created_at: Date.now()
+    }]);
+    if (error) { showToast('Error al denunciar: ' + error.message, 'error'); return; }
+    closeSmallModal();
+    showToast('Denuncia enviada 🚨', 'success');
+  });
+}
+
+// ======================== VERIFICACIÓN ========================
+async function openVerifyModal() {
+  if (!session) return;
+  const { data: existing } = await supabaseClient.from('verification_requests').select('*').eq('user_id', session.user.id).maybeSingle();
+  if (existing && existing.status === 'pending') {
+    showToast('Ya tienes una solicitud pendiente ⏳', 'info');
+    return;
+  }
+  if (existing && existing.status === 'approved') {
+    showToast('Ya estás verificado ✅', 'info');
+    return;
+  }
+  const body = '<textarea id="verifyReasonInput" placeholder="¿Por qué quieres ser verificado? Explica..." maxlength="250"></textarea>';
+  openSmallModal('✅ Pedir verificación', body, 'Enviar solicitud', async function(){
+    const msg = (document.getElementById('verifyReasonInput').value || '').trim();
+    if (!msg) { showToast('Escribe un motivo', 'warning'); return; }
+    const { error } = await supabaseClient.from('verification_requests').upsert([{
+      user_id: session.user.id,
+      username: profile.username,
+      display_name: profile.display_name,
+      message: msg,
+      status: 'pending',
+      created_at: Date.now()
+    }], { onConflict: 'user_id' });
+    if (error) { showToast('Error: ' + error.message, 'error'); return; }
+    closeSmallModal();
+    showToast('Solicitud enviada ⏳', 'success');
+    renderProfile(viewingUserId);
+  });
+}
+
+// ======================== SUSPENSIÓN / BANEO ========================
+function checkSuspensionUI() {
+  const banner = document.getElementById('suspensionBanner');
+  if (amISuspended()) {
+    const until = new Date(Number(profile.suspended_until));
+    const motivo = profile.suspension_reason ? (' · Motivo: ' + profile.suspension_reason) : '';
+    banner.textContent = '⏸️ Cuenta suspendida hasta el ' + until.toLocaleString('es-ES') + motivo;
+    banner.classList.add('show');
+  } else {
+    banner.classList.remove('show');
+  }
+  if (amIBanned()) {
+    document.getElementById('banReasonText').textContent = profile.ban_reason ? ('Motivo: ' + profile.ban_reason) : 'Contacta al administrador.';
+    document.getElementById('banOverlay').classList.add('show');
+    document.getElementById('appHeader').style.display = 'none';
+    document.getElementById('appLayout').style.display = 'none';
+    document.getElementById('loginOverlay').style.display = 'none';
+    document.getElementById('setupOverlay').classList.remove('show');
+  } else {
+    document.getElementById('banOverlay').classList.remove('show');
+  }
+}
+function canInteract() {
+  if (amIBanned()) return false;
+  if (amISuspended()) {
+    showToast('⏸️ Tu cuenta está suspendida', 'warning');
+    return false;
+  }
+  return true;
 }
 
 // ======================== NOTIFICACIONES ========================
@@ -988,7 +1234,22 @@ async function checkSessionAndProfile() {
     return;
   }
   profile = profileData;
-  profilesCache[profile.id] = { id: profile.id, avatar_url: profile.avatar_url, display_name: profile.display_name, username: profile.username };
+  profilesCache[profile.id] = {
+    id: profile.id,
+    avatar_url: profile.avatar_url,
+    display_name: profile.display_name,
+    username: profile.username,
+    is_verified: !!profile.is_verified,
+    is_admin: !!profile.is_admin
+  };
+
+  // Mostrar botón 👑 Panel solo si es admin
+  if (profile.is_admin) document.getElementById('btn-admin').classList.remove('hidden');
+
+  // Chequear baneo/suspensión
+  checkSuspensionUI();
+  if (amIBanned()) return;
+
   document.getElementById('loginOverlay').style.display = 'none';
   document.getElementById('setupOverlay').classList.remove('show');
   document.getElementById('appHeader').style.display = 'flex';
@@ -1054,15 +1315,58 @@ async function loadAllData() {
   await Promise.all([loadPosts(), loadForums(), loadGallery()]);
   await loadAllComments();
   renderPosts(); renderForums(); renderGallery();
+  if (profile && profile.is_admin) {
+    await loadVerificationRequests();
+    await loadReports();
+    if (document.getElementById('admin').classList.contains('active')) renderAdmin();
+  }
 }
 async function loadProfilesCache() {
-  const { data, error } = await supabaseClient.from('profiles').select('id, avatar_url, display_name, username');
+  const { data, error } = await supabaseClient.from('profiles').select('id, avatar_url, display_name, username, is_verified, is_admin, is_banned, suspended_until, ban_reason, suspension_reason, bio, joined_at');
   if (error) { console.error(error); return; }
   profilesCache = {};
   (data || []).forEach(function(p){
-    profilesCache[p.id] = { id: p.id, avatar_url: p.avatar_url, display_name: p.display_name, username: p.username };
+    profilesCache[p.id] = {
+      id: p.id,
+      avatar_url: p.avatar_url,
+      display_name: p.display_name,
+      username: p.username,
+      is_verified: !!p.is_verified,
+      is_admin: !!p.is_admin,
+      is_banned: !!p.is_banned,
+      suspended_until: p.suspended_until,
+      ban_reason: p.ban_reason,
+      suspension_reason: p.suspension_reason,
+      bio: p.bio,
+      joined_at: p.joined_at
+    };
   });
-  if (profile) profilesCache[profile.id] = { id: profile.id, avatar_url: profile.avatar_url, display_name: profile.display_name, username: profile.username };
+  if (profile) {
+    profilesCache[profile.id] = {
+      id: profile.id,
+      avatar_url: profile.avatar_url,
+      display_name: profile.display_name,
+      username: profile.username,
+      is_verified: !!profile.is_verified,
+      is_admin: !!profile.is_admin,
+      is_banned: !!profile.is_banned,
+      suspended_until: profile.suspended_until,
+      ban_reason: profile.ban_reason,
+      suspension_reason: profile.suspension_reason,
+      bio: profile.bio,
+      joined_at: profile.joined_at
+    };
+  }
+}
+async function loadVerificationRequests() {
+  const { data, error } = await supabaseClient.from('verification_requests').select('*').order('created_at', { ascending: false });
+  if (error) { console.error(error); return; }
+  verificationRequests = data || [];
+}
+async function loadReports() {
+  const { data, error } = await supabaseClient.from('reports').select('*').order('created_at', { ascending: false });
+  if (error) { console.error(error); return; }
+  reportsList = data || [];
 }
 async function loadPosts() {
   const { data, error } = await supabaseClient.from('posts').select('*').order('created_at', { ascending: false });
@@ -1097,22 +1401,31 @@ function setupRealtime() {
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles' }, function(payload){
       if (!payload.new) return;
       const u = payload.new;
+      const prev = profilesCache[u.id] || {};
       profilesCache[u.id] = {
         id: u.id,
-        avatar_url: u.avatar_url || (profilesCache[u.id] ? profilesCache[u.id].avatar_url : ''),
-        display_name: u.display_name || (profilesCache[u.id] ? profilesCache[u.id].display_name : ''),
-        username: u.username || (profilesCache[u.id] ? profilesCache[u.id].username : '')
+        avatar_url: u.avatar_url || prev.avatar_url || '',
+        display_name: u.display_name || prev.display_name || '',
+        username: u.username || prev.username || '',
+        is_verified: u.is_verified !== undefined ? !!u.is_verified : prev.is_verified,
+        is_admin: u.is_admin !== undefined ? !!u.is_admin : prev.is_admin,
+        is_banned: u.is_banned !== undefined ? !!u.is_banned : prev.is_banned,
+        suspended_until: u.suspended_until !== undefined ? u.suspended_until : prev.suspended_until,
+        ban_reason: u.ban_reason !== undefined ? u.ban_reason : prev.ban_reason,
+        suspension_reason: u.suspension_reason !== undefined ? u.suspension_reason : prev.suspension_reason,
+        bio: u.bio !== undefined ? u.bio : prev.bio,
+        joined_at: u.joined_at !== undefined ? u.joined_at : prev.joined_at
       };
       if (profile && String(profile.id) === String(u.id)) {
-        profile.avatar_url = profilesCache[u.id].avatar_url;
-        profile.display_name = profilesCache[u.id].display_name;
-        profile.username = profilesCache[u.id].username;
+        Object.assign(profile, payload.new);
         const hdr = document.getElementById('headerAvatar');
         if (hdr) hdr.src = profile.avatar_url || '';
+        checkSuspensionUI();
       }
       renderPosts();
       if (currentForumId) renderForumPosts();
       if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId);
+      if (profile && profile.is_admin && document.getElementById('admin').classList.contains('active')) renderAdmin();
     })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'blocks' }, function(payload){
       if (!session) return;
@@ -1131,6 +1444,7 @@ function setupRealtime() {
 
 // ======================== POSTS ========================
 async function createPost(target) {
+  if (!canInteract()) return;
   const isForum = target === 'forum';
   const textInput = document.getElementById(isForum ? 'forumPostText' : 'postText');
   const fileInput = document.getElementById(isForum ? 'forumPostMedia' : 'postMedia');
@@ -1193,16 +1507,20 @@ function renderPostCard(post) {
   const comments = (allComments[post.id] || []).filter(function(c){ return !shouldHideContent(c.user_id); });
   const isRepliesOpen = !!openRepliesBoxes[post.id];
   const author = getAuthorInfo(post);
+  const verifiedHtml = author.is_verified ? ' <span class="verified-badge" title="Verificado">✓</span>' : '';
+  let menuButtons = '';
+  if (isMine || isMineAdmin()) menuButtons += '<button onclick="deletePost(\'' + post.id + '\')">🗑️ Borrar</button>';
+  if (!isMine) menuButtons += '<button onclick="openReportModal(\'post\', \'' + post.id + '\', \'' + post.user_id + '\', \'' + escapeHtml(post.author_handle || '') + '\')">🚨 Denunciar</button>';
   return '<div class="post-card" id="post-' + post.id + '">' +
     '<img class="avatar-circle" src="' + escapeHtml(author.avatar_url || DEFAULT_AVATAR) + '" onclick="openUserProfile(\'' + post.user_id + '\')">' +
     '<div class="post-bubble">' +
       '<div class="post-header">' +
         '<div class="post-author-wrap">' +
-          '<span class="post-author" onclick="openUserProfile(\'' + post.user_id + '\')">' + escapeHtml(author.display_name) + ' (' + escapeHtml(author.username) + ')</span>' +
+          '<span class="post-author" onclick="openUserProfile(\'' + post.user_id + '\')">' + escapeHtml(author.display_name) + verifiedHtml + ' (' + escapeHtml(author.username) + ')</span>' +
           (post.forum_id ? '<span class="post-author">🧀</span>' : '') +
           '<span class="post-time">· ' + timeAgo(post.created_at) + '</span>' +
         '</div>' +
-        (isMine ? '<button class="post-options-btn" onclick="toggleMenu(\'' + post.id + '\')">⋮</button><div id="menu-' + post.id + '" class="options-menu"><button onclick="deletePost(\'' + post.id + '\')">🗑️ Borrar</button></div>' : '') +
+        '<button class="post-options-btn" onclick="toggleMenu(\'' + post.id + '\')">⋮</button><div id="menu-' + post.id + '" class="options-menu">' + menuButtons + '</div>' +
       '</div>' +
       '<div class="post-content">' + escapeHtml(post.content) + '</div>' +
       (post.media_url ? (post.media_type === 'image' ? '<img class="post-media" src="' + post.media_url + '" onclick="openModal(\'' + post.media_url + '\', \'image\')">' : '<video class="post-media" src="' + post.media_url + '" controls></video>') : '') +
@@ -1230,16 +1548,20 @@ function renderReplyCard(postId, c) {
   const cached = profilesCache[c.user_id];
   const authorName = (cached && cached.display_name) || c.author_name || '';
   const authorHandle = (cached && cached.username) || c.author_handle || '';
+  const isVerified = !!(cached && cached.is_verified);
+  const verifiedHtml = isVerified ? ' <span class="verified-badge" title="Verificado">✓</span>' : '';
+  const isMine = String(c.user_id) === String(session.user.id);
   return '<div class="reply-item" id="comment-' + c.id + '">' +
     '<div class="reply-header">' +
       '<div class="reply-user-wrap">' +
-        '<span class="reply-author" onclick="openUserProfile(\'' + c.user_id + '\')">' + escapeHtml(authorName) + ' (' + escapeHtml(authorHandle) + ')</span>' +
+        '<span class="reply-author" onclick="openUserProfile(\'' + c.user_id + '\')">' + escapeHtml(authorName) + verifiedHtml + ' (' + escapeHtml(authorHandle) + ')</span>' +
         (c.reply_to_handle ? '<span class="reply-tag">→ ' + escapeHtml(c.reply_to_handle) + '</span>' : '') +
         '<span class="reply-time">· ' + timeAgo(c.created_at) + '</span>' +
       '</div>' +
       '<div style="display:flex; gap:6px;">' +
         '<span class="reply-action-btn" onclick="setReplyTarget(\'' + postId + '\', \'' + escapeHtml(authorHandle) + '\')">Responder</span>' +
-        (String(c.user_id) === String(session.user.id) ? '<button class="delete-comment-btn" onclick="deleteComment(\'' + c.id + '\')">🗑️</button>' : '') +
+        (!isMine ? '<span class="reply-action-btn" style="color:#d9a441;" onclick="openReportModal(\'comment\', \'' + c.id + '\', \'' + c.user_id + '\', \'' + escapeHtml(authorHandle) + '\')">🚨</span>' : '') +
+        ((isMine || isMineAdmin()) ? '<button class="delete-comment-btn" onclick="deleteComment(\'' + c.id + '\')">🗑️</button>' : '') +
       '</div>' +
     '</div>' +
     '<div>' + escapeHtml(c.content) + '</div>' +
@@ -1269,6 +1591,7 @@ function clearReplyPreview(postId) {
 }
 
 async function toggleLike(postId) {
+  if (!canInteract()) return;
   const post = posts.find(function(p){ return String(p.id) === String(postId); });
   if (!post) return;
   const likedBy = post.liked_by || [];
@@ -1288,7 +1611,11 @@ async function toggleLike(postId) {
     await supabaseClient.from('notifications').insert([{ user_id: post.user_id, type: 'post_like', from_handle: profile.username, message: 'le dio like a tu post 🐾', link: '#menu', is_read: false, created_at: Date.now(), post_id: post.id, comment_id: null }]);
   }
 }
-function toggleMenu(postId) { const m = document.getElementById('menu-' + postId); if (m) m.style.display = m.style.display === 'block' ? 'none' : 'block'; }
+function toggleMenu(postId) {
+  document.querySelectorAll('.options-menu').forEach(function(m){ if (m.id !== 'menu-' + postId) m.style.display = 'none'; });
+  const m = document.getElementById('menu-' + postId);
+  if (m) m.style.display = m.style.display === 'block' ? 'none' : 'block';
+}
 async function deletePost(postId) {
   const ok = await showConfirm({ title: '🗑️ Borrar publicación', message: '¿Borrar esta publicación?', okText: 'Sí, borrar' });
   if (!ok) return;
@@ -1296,6 +1623,7 @@ async function deletePost(postId) {
   if (error) { showToast('Error: ' + error.message, 'error'); return; }
   await loadPosts(); await loadAllComments(); renderPosts(); renderForumPosts();
   if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId);
+  if (profile && profile.is_admin && document.getElementById('admin').classList.contains('active')) renderAdmin();
   showToast('Publicación borrada', 'success');
 }
 function toggleReplies(postId) { openRepliesBoxes[postId] = !openRepliesBoxes[postId]; renderPosts(); renderForumPosts(); if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId); }
@@ -1303,6 +1631,7 @@ function setReplyTarget(postId, handle) { activeReplyTargets[postId] = handle; r
 function clearReplyTarget(postId) { delete activeReplyTargets[postId]; renderPosts(); renderForumPosts(); if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId); }
 
 async function addReply(postId) {
+  if (!canInteract()) return;
   const input = document.getElementById('reply-input-' + postId);
   const mediaInput = document.getElementById('reply-media-' + postId);
   if (!input) return;
@@ -1357,6 +1686,7 @@ function updateForumCounter() {
   if (createBtn) createBtn.disabled = limitReached;
 }
 async function createForum() {
+  if (!canInteract()) return;
   if (getMyForumsCount() >= MAX_FORUMS_PER_USER) { showToast('Máximo ' + MAX_FORUMS_PER_USER + ' foros', 'warning'); return; }
   const title = document.getElementById('forumTitle').value.trim();
   const category = document.getElementById('forumCategory').value.trim();
@@ -1391,11 +1721,14 @@ function renderForums(filteredList) {
   container.innerHTML = list.map(function(f){
     const isJoined = (f.members || []).indexOf(profile.username) !== -1;
     const isCreator = String(f.creator_id) === String(session.user.id);
-    return '<div class="forum-card" onclick="openForum(\'' + f.id + '\')"><div class="forum-header-container"><div><div class="forum-category">' + escapeHtml(f.category) + '</div><div class="forum-title">' + escapeHtml(f.title) + '</div></div><div style="display:flex; gap:6px;"><button class="btn-join-forum ' + (isJoined ? 'joined' : '') + '" onclick="event.stopPropagation(); toggleJoinForum(\'' + f.id + '\')">' + (isJoined ? 'Unido' : 'Unirme') + '</button>' + (isCreator ? '<button class="btn-edit-forum" onclick="event.stopPropagation(); openEditForum(\'' + f.id + '\')">✏️</button>' : '') + (isCreator ? '<button class="btn-delete-forum" onclick="event.stopPropagation(); deleteForum(\'' + f.id + '\')">🗑️</button>' : '') + '</div></div><div class="forum-desc">' + escapeHtml(f.description) + '</div><div class="forum-tags-container">' + (f.tags || []).map(function(t){ return '<span class="forum-tag-badge">#' + escapeHtml(t) + '</span>'; }).join('') + '</div><div class="forum-stats-box"><span>👥 ' + (f.members || []).length + ' Miembros</span></div></div>';
+    const canDel = isCreator || isMineAdmin();
+    const canEdit = isCreator;
+    return '<div class="forum-card" onclick="openForum(\'' + f.id + '\')"><div class="forum-header-container"><div><div class="forum-category">' + escapeHtml(f.category) + '</div><div class="forum-title">' + escapeHtml(f.title) + '</div></div><div style="display:flex; gap:6px;"><button class="btn-join-forum ' + (isJoined ? 'joined' : '') + '" onclick="event.stopPropagation(); toggleJoinForum(\'' + f.id + '\')">' + (isJoined ? 'Unido' : 'Unirme') + '</button>' + (canEdit ? '<button class="btn-edit-forum" onclick="event.stopPropagation(); openEditForum(\'' + f.id + '\')">✏️</button>' : '') + (canDel ? '<button class="btn-delete-forum" onclick="event.stopPropagation(); deleteForum(\'' + f.id + '\')">🗑️</button>' : '') + '</div></div><div class="forum-desc">' + escapeHtml(f.description) + '</div><div class="forum-tags-container">' + (f.tags || []).map(function(t){ return '<span class="forum-tag-badge">#' + escapeHtml(t) + '</span>'; }).join('') + '</div><div class="forum-stats-box"><span>👥 ' + (f.members || []).length + ' Miembros</span></div></div>';
   }).join('');
 }
 
 async function toggleJoinForum(forumId) {
+  if (!canInteract()) return;
   const forum = forums.find(function(f){ return String(f.id) === String(forumId); });
   if (!forum) { showToast('Foro no encontrado', 'error'); return; }
   const members = forum.members || [];
@@ -1442,6 +1775,7 @@ function renderForumHeader() {
   if (!forum) return;
   const isJoined = (forum.members || []).indexOf(profile.username) !== -1;
   const isCreator = String(forum.creator_id) === String(session.user.id);
+  const canDel = isCreator || isMineAdmin();
   document.getElementById('forumHeader').innerHTML =
     '<div class="forum-header-container">' +
       '<div>' +
@@ -1451,7 +1785,7 @@ function renderForumHeader() {
       '<div style="display:flex; gap:6px;">' +
         '<button class="btn-join-forum ' + (isJoined ? 'joined' : '') + '" onclick="toggleJoinForum(\'' + forum.id + '\')">' + (isJoined ? 'Unido' : 'Unirme') + '</button>' +
         (isCreator ? '<button class="btn-edit-forum" onclick="openEditForum(\'' + forum.id + '\')">✏️</button>' : '') +
-        (isCreator ? '<button class="btn-delete-forum" onclick="deleteForum(\'' + forum.id + '\')">🗑️</button>' : '') +
+        (canDel ? '<button class="btn-delete-forum" onclick="deleteForum(\'' + forum.id + '\')">🗑️</button>' : '') +
       '</div>' +
     '</div>' +
     '<div class="forum-desc">' + escapeHtml(forum.description) + '</div>' +
@@ -1508,6 +1842,7 @@ async function saveEditForum() {
 
 // ======================== GALERÍA ========================
 async function uploadToGallery() {
+  if (!canInteract()) return;
   const title = document.getElementById('galleryTitle').value.trim();
   const category = document.getElementById('galleryCategory').value;
   const fileInput = document.getElementById('galleryFile');
@@ -1540,11 +1875,16 @@ function renderGallery() {
     const isMine = String(item.user_id) === String(session.user.id);
     const isLiked = (item.liked_by || []).indexOf(profile.username) !== -1;
     const isPrivate = item.visibility === 'private';
-    return '<div class="polaroid-card" id="gallery-' + item.id + '">' + (isMine ? '<button class="polaroid-delete-btn" onclick="deleteGalleryItem(\'' + item.id + '\', event)">🗑️</button>' : '') + '<img class="polaroid-img" src="' + item.image_url + '" onclick="openModal(\'' + item.image_url + '\', \'image\')"><div class="polaroid-caption">' + escapeHtml(item.title) + '</div><span class="polaroid-tag">' + escapeHtml(item.category) + '</span><span class="polaroid-tag" style="background:' + (isPrivate ? 'var(--bg-nav)' : 'var(--bg-forum)') + ';">' + (isPrivate ? '🔒' : '🌍') + '</span><span class="polaroid-like-btn ' + (isLiked ? 'liked' : '') + '" onclick="toggleGalleryLike(\'' + item.id + '\', event)">🐾 ' + (item.liked_by || []).length + '</span></div>';
+    const canDel = isMine || isMineAdmin();
+    return '<div class="polaroid-card" id="gallery-' + item.id + '">' +
+      (canDel ? '<button class="polaroid-delete-btn" onclick="deleteGalleryItem(\'' + item.id + '\', event)">🗑️</button>' : '') +
+      (!isMine ? '<button class="polaroid-report-btn" onclick="openReportModal(\'gallery\', \'' + item.id + '\', \'' + item.user_id + '\', \'' + escapeHtml(item.uploader_handle || '') + '\'); event.stopPropagation();">🚨</button>' : '') +
+      '<img class="polaroid-img" src="' + item.image_url + '" onclick="openModal(\'' + item.image_url + '\', \'image\')"><div class="polaroid-caption">' + escapeHtml(item.title) + '</div><span class="polaroid-tag">' + escapeHtml(item.category) + '</span><span class="polaroid-tag" style="background:' + (isPrivate ? 'var(--bg-nav)' : 'var(--bg-forum)') + ';">' + (isPrivate ? '🔒' : '🌍') + '</span><span class="polaroid-like-btn ' + (isLiked ? 'liked' : '') + '" onclick="toggleGalleryLike(\'' + item.id + '\', event)">🐾 ' + (item.liked_by || []).length + '</span></div>';
   }).join('');
 }
 async function toggleGalleryLike(id, event) {
   event.stopPropagation();
+  if (!canInteract()) return;
   const item = gallery.find(function(g){ return String(g.id) === String(id); });
   if (!item) return;
   const likedBy = item.liked_by || [];
@@ -1599,16 +1939,27 @@ async function renderProfile(userId) {
     id: targetId,
     avatar_url: profileData.avatar_url,
     display_name: profileData.display_name,
-    username: profileData.username
+    username: profileData.username,
+    is_verified: !!profileData.is_verified,
+    is_admin: !!profileData.is_admin,
+    is_banned: !!profileData.is_banned,
+    suspended_until: profileData.suspended_until,
+    ban_reason: profileData.ban_reason,
+    suspension_reason: profileData.suspension_reason,
+    bio: profileData.bio,
+    joined_at: profileData.joined_at
   };
 
   const backBtn = document.getElementById('profileBackBtn');
   const blockBtn = document.getElementById('profileBlockBtn');
+  const reportBtn = document.getElementById('profileReportBtn');
   backBtn.classList.toggle('hidden', isOwn);
   if (isOwn) {
     blockBtn.classList.add('hidden');
+    reportBtn.classList.add('hidden');
   } else {
     blockBtn.classList.remove('hidden');
+    reportBtn.classList.remove('hidden');
     if (isTargetBlocked) {
       blockBtn.textContent = '🔓 Desbloquear';
       blockBtn.classList.add('unblock');
@@ -1620,6 +1971,32 @@ async function renderProfile(userId) {
 
   const blockedBanner = document.getElementById('profileBlockedBanner');
   const postsSection = document.getElementById('profilePostsSection');
+
+  // Verificación badge
+  const verifiedBadge = document.getElementById('profileVerifiedBadge');
+  if (profileData.is_verified) verifiedBadge.classList.remove('hidden');
+  else verifiedBadge.classList.add('hidden');
+
+  // Botón pedir verificación: SOLO si es perfil de @scottwilh, NO es propio, y no está verificado
+  const verifyBtn = document.getElementById('requestVerifyBtn');
+  const isCreatorProfile = String(profileData.username || '').toLowerCase() === '@scottwilh';
+  if (!isOwn && isCreatorProfile && !isTargetBlocked && !profileData.is_verified) {
+    verifyBtn.classList.remove('hidden');
+    // Revisar estado de solicitud
+    const { data: req } = await supabaseClient.from('verification_requests').select('status').eq('user_id', session.user.id).maybeSingle();
+    if (req && req.status === 'pending') {
+      verifyBtn.textContent = '⏳ Solicitud pendiente';
+      verifyBtn.disabled = true;
+    } else if (req && req.status === 'approved') {
+      verifyBtn.textContent = '✅ Verificado';
+      verifyBtn.disabled = true;
+    } else {
+      verifyBtn.textContent = '✅ Pedir verificación';
+      verifyBtn.disabled = false;
+    }
+  } else {
+    verifyBtn.classList.add('hidden');
+  }
 
   if (isTargetBlocked) {
     blockedBanner.classList.remove('hidden');
@@ -1646,6 +2023,7 @@ async function renderProfile(userId) {
     document.getElementById('editNameBox').classList.add('hidden');
     document.getElementById('editUsernameBox').classList.add('hidden');
     document.getElementById('profilePostsTitle').textContent = '';
+    verifiedBadge.classList.add('hidden');
     return;
   } else {
     blockedBanner.classList.add('hidden');
@@ -1653,6 +2031,7 @@ async function renderProfile(userId) {
   }
 
   document.getElementById('profileBanner').style.backgroundImage = profileData.banner_url ? "url('" + profileData.banner_url + "')" : 'none';
+  document.getElementById('profileBanner').style.backgroundColor = 'var(--primary)';
   document.getElementById('profileAvatarImg').src = profileData.avatar_url || DEFAULT_AVATAR;
   document.getElementById('profileDisplayName').textContent = profileData.display_name || '';
   document.getElementById('profileUsername').textContent = profileData.username || '';
@@ -1760,7 +2139,7 @@ async function saveName() {
   if (error) { showToast('Error: ' + error.message, 'error'); return; }
   profile.display_name = newName;
   profile.last_name_change = Date.now();
-  profilesCache[profile.id] = { id: profile.id, avatar_url: profile.avatar_url, display_name: profile.display_name, username: profile.username };
+  profilesCache[profile.id].display_name = newName;
   await supabaseClient.from('posts').update({ author_name: newName }).eq('user_id', session.user.id);
   await supabaseClient.from('comments').update({ author_name: newName }).eq('user_id', session.user.id);
   cancelEditName();
@@ -1797,7 +2176,7 @@ async function saveUsername() {
     await supabaseClient.from('gallery').update({ uploader_handle: newUsername }).eq('user_id', session.user.id);
     profile.username = newUsername;
     profile.last_username_change = Date.now();
-    profilesCache[profile.id] = { id: profile.id, avatar_url: profile.avatar_url, display_name: profile.display_name, username: profile.username };
+    profilesCache[profile.id].username = newUsername;
     cancelEditUsername();
     await loadAllData();
     renderProfile();
@@ -1816,7 +2195,7 @@ async function changeProfileAvatar(event) {
     if (error) throw error;
     await supabaseClient.from('posts').update({ avatar_url: url }).eq('user_id', session.user.id);
     profile.avatar_url = url;
-    profilesCache[profile.id] = { id: profile.id, avatar_url: url, display_name: profile.display_name, username: profile.username };
+    profilesCache[profile.id].avatar_url = url;
     document.getElementById('headerAvatar').src = url;
     await loadPosts();
     await loadAllComments();
@@ -1852,7 +2231,6 @@ async function deleteAccount() {
   try {
     const myUid = session.user.id;
     const myHandle = profile.username;
-
     const { data: likedPosts } = await supabaseClient.from('posts').select('id, liked_by').contains('liked_by', [myHandle]);
     for (const p of (likedPosts || [])) {
       const newLiked = (p.liked_by || []).filter(function(h){ return h !== myHandle; });
@@ -1868,7 +2246,6 @@ async function deleteAccount() {
       const newMembers = (f.members || []).filter(function(h){ return h !== myHandle; });
       await supabaseClient.from('forums').update({ members: newMembers }).eq('id', f.id);
     }
-
     await supabaseClient.from('posts').delete().eq('user_id', myUid);
     await supabaseClient.from('comments').delete().eq('user_id', myUid);
     await supabaseClient.from('forums').delete().eq('creator_id', myUid);
@@ -1877,6 +2254,8 @@ async function deleteAccount() {
     await supabaseClient.from('usernames').delete().eq('user_id', myUid);
     await supabaseClient.from('blocks').delete().eq('blocker_id', myUid);
     await supabaseClient.from('blocks').delete().eq('blocked_id', myUid);
+    await supabaseClient.from('verification_requests').delete().eq('user_id', myUid);
+    await supabaseClient.from('reports').delete().eq('reporter_id', myUid);
     await supabaseClient.from('profiles').delete().eq('id', myUid);
     await supabaseClient.auth.signOut();
     showToast('Cuenta eliminada', 'success');
@@ -1884,8 +2263,253 @@ async function deleteAccount() {
   } catch (err) { showToast('Error: ' + err.message, 'error'); }
 }
 
+// ======================== 👑 ADMIN PANEL ========================
+function setAdminTab(tab) {
+  adminTab = tab;
+  document.querySelectorAll('.admin-tab').forEach(function(b){ b.classList.toggle('active', b.dataset.atab === tab); });
+  renderAdmin();
+}
+function renderAdmin() {
+  if (!isMineAdmin()) return;
+  const c = document.getElementById('adminContent');
+  if (!c) return;
+  if (adminTab === 'profiles') renderAdminProfiles(c);
+  else if (adminTab === 'verified') renderAdminVerified(c);
+  else if (adminTab === 'reports') renderAdminReports(c);
+}
+function renderAdminProfiles(c) {
+  const pending = verificationRequests.filter(function(r){ return r.status === 'pending'; });
+  let html = '';
+  if (pending.length > 0) {
+    html += '<div class="admin-section-title">✅ Solicitudes de verificación pendientes (' + pending.length + ')</div>';
+    html += pending.map(function(r){
+      return '<div class="admin-item">' +
+        '<div class="admin-item-row">' +
+          '<div class="admin-item-info">' +
+            '<div class="admin-item-name">' + escapeHtml(r.display_name || '') + ' (' + escapeHtml(r.username || '') + ')</div>' +
+            '<div class="admin-item-sub">' + escapeHtml(r.message || '') + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="admin-actions">' +
+          '<button class="admin-btn verify" onclick="approveVerification(\'' + r.user_id + '\')">✅ Aprobar</button>' +
+          '<button class="admin-btn del" onclick="rejectVerification(\'' + r.user_id + '\')">❌ Rechazar</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  html += '<div class="admin-section-title">👥 Usuarios</div>';
+  const allProfiles = Object.values(profilesCache).filter(function(p){ return p.username; });
+  if (allProfiles.length === 0) {
+    html += '<div class="admin-empty">Sin usuarios cargados</div>';
+  } else {
+    html += allProfiles.map(function(p){
+      const isSelf = String(p.id) === String(session.user.id);
+      let badges = '';
+      if (p.is_admin) badges += '<span class="admin-badge admin">ADMIN</span>';
+      if (p.is_verified) badges += '<span class="admin-badge verified">✓</span>';
+      if (p.is_banned) badges += '<span class="admin-badge banned">BANEADO</span>';
+      else if (p.suspended_until && Number(p.suspended_until) > Date.now()) badges += '<span class="admin-badge suspended">SUSPENDIDO</span>';
+      return '<div class="admin-item">' +
+        '<div class="admin-item-row">' +
+          '<img class="admin-item-avatar" src="' + escapeHtml(p.avatar_url || DEFAULT_AVATAR) + '">' +
+          '<div class="admin-item-info">' +
+            '<div class="admin-item-name">' + escapeHtml(p.display_name || '') + ' (' + escapeHtml(p.username || '') + ')' + badges + '</div>' +
+            '<div class="admin-item-sub">ID: ' + escapeHtml(String(p.id).slice(0, 8)) + '...</div>' +
+          '</div>' +
+        '</div>' +
+        (!isSelf ? '<div class="admin-actions">' +
+          '<button class="admin-btn ' + (p.is_verified ? '' : 'verify') + '" onclick="adminToggleVerify(\'' + p.id + '\', ' + (!p.is_verified) + ')">' + (p.is_verified ? '❌ Quitar verif.' : '✅ Verificar') + '</button>' +
+          '<button class="admin-btn suspend" onclick="adminOpenSuspend(\'' + p.id + '\')">⏸️ Suspender</button>' +
+          '<button class="admin-btn ban" onclick="adminBanUser(\'' + p.id + '\')">🚫 Banear</button>' +
+          ((p.is_banned || (p.suspended_until && Number(p.suspended_until) > Date.now())) ? '<button class="admin-btn unban" onclick="adminClearSanction(\'' + p.id + '\')">🔓 Quitar sanción</button>' : '') +
+          '<button class="admin-btn del" onclick="adminDeleteUser(\'' + p.id + '\')">🗑️ Borrar cuenta</button>' +
+        '</div>' : '<div class="admin-item-sub">(Tú)</div>') +
+      '</div>';
+    }).join('');
+  }
+  c.innerHTML = html;
+}
+function renderAdminVerified(c) {
+  const verified = Object.values(profilesCache).filter(function(p){ return p.username && p.is_verified; });
+  if (verified.length === 0) { c.innerHTML = '<div class="admin-empty">Nadie verificado aún</div>'; return; }
+  c.innerHTML = verified.map(function(p){
+    return '<div class="admin-item">' +
+      '<div class="admin-item-row">' +
+        '<img class="admin-item-avatar" src="' + escapeHtml(p.avatar_url || DEFAULT_AVATAR) + '">' +
+        '<div class="admin-item-info">' +
+          '<div class="admin-item-name">' + escapeHtml(p.display_name || '') + ' (' + escapeHtml(p.username || '') + ') <span class="admin-badge verified">✓</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="admin-actions">' +
+        '<button class="admin-btn del" onclick="adminToggleVerify(\'' + p.id + '\', false)">❌ Quitar verificado</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+function renderAdminReports(c) {
+  const pending = reportsList.filter(function(r){ return r.status === 'pending'; });
+  if (pending.length === 0) { c.innerHTML = '<div class="admin-empty">Sin denuncias pendientes 🎉</div>'; return; }
+  c.innerHTML = pending.map(function(r){
+    const typeLabel = { post: '📝 Post', comment: '💬 Comentario', gallery: '🖼️ Galería', profile: '👤 Perfil' }[r.target_type] || r.target_type;
+    return '<div class="admin-item">' +
+      '<div class="admin-item-info">' +
+        '<div class="admin-item-name">' + typeLabel + ' de ' + escapeHtml(r.target_author_handle || '?') + '</div>' +
+        '<div class="admin-item-sub">Denunciado por ' + escapeHtml(r.reporter_handle || '?') + ' · ' + timeAgo(r.created_at) + '</div>' +
+        '<div class="admin-item-sub">Motivo: ' + escapeHtml(r.reason || '') + '</div>' +
+      '</div>' +
+      '<div class="admin-actions">' +
+        '<button class="admin-btn del" onclick="adminDeleteReportedContent(' + r.id + ')">🗑️ Borrar contenido</button>' +
+        (r.target_user_id ? '<button class="admin-btn suspend" onclick="adminOpenSuspend(\'' + r.target_user_id + '\')">⏸️ Suspender</button>' : '') +
+        (r.target_user_id ? '<button class="admin-btn ban" onclick="adminBanUser(\'' + r.target_user_id + '\')">🚫 Banear</button>' : '') +
+        '<button class="admin-btn unban" onclick="adminResolveReport(' + r.id + ')">✅ Resuelta</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+async function approveVerification(userId) {
+  const ok = await showConfirm({ title: '✅ Aprobar verificación', message: '¿Dar verificado a este usuario?', okText: 'Sí, verificar' });
+  if (!ok) return;
+  const { error } = await supabaseClient.from('profiles').update({ is_verified: true, verified_at: Date.now() }).eq('id', userId);
+  if (error) { showToast('Error: ' + error.message, 'error'); return; }
+  await supabaseClient.from('verification_requests').update({ status: 'approved' }).eq('user_id', userId);
+  if (profilesCache[userId]) profilesCache[userId].is_verified = true;
+  await loadVerificationRequests();
+  renderAdmin();
+  renderPosts();
+  showToast('Usuario verificado ✅', 'success');
+}
+async function rejectVerification(userId) {
+  const ok = await showConfirm({ title: '❌ Rechazar solicitud', message: '¿Rechazar esta solicitud de verificación?', okText: 'Sí, rechazar' });
+  if (!ok) return;
+  await supabaseClient.from('verification_requests').update({ status: 'rejected' }).eq('user_id', userId);
+  await loadVerificationRequests();
+  renderAdmin();
+  showToast('Solicitud rechazada', 'success');
+}
+async function adminToggleVerify(userId, value) {
+  const { error } = await supabaseClient.from('profiles').update({ is_verified: !!value, verified_at: value ? Date.now() : null }).eq('id', userId);
+  if (error) { showToast('Error: ' + error.message, 'error'); return; }
+  if (profilesCache[userId]) profilesCache[userId].is_verified = !!value;
+  renderAdmin(); renderPosts();
+  showToast(value ? 'Verificado ✅' : 'Verificado quitado', 'success');
+}
+function adminOpenSuspend(userId) {
+  const body =
+    '<select id="suspendDaysSelect">' +
+      '<option value="1">1 día</option>' +
+      '<option value="3">3 días</option>' +
+      '<option value="7">7 días</option>' +
+      '<option value="30">30 días</option>' +
+    '</select>' +
+    '<input type="text" id="suspendReasonInput" placeholder="Motivo de la suspensión..." maxlength="150">';
+  openSmallModal('⏸️ Suspender usuario', body, 'Suspender', async function(){
+    const days = parseInt(document.getElementById('suspendDaysSelect').value, 10);
+    const reason = (document.getElementById('suspendReasonInput').value || '').trim();
+    const until = Date.now() + days * DAY_MS;
+    const { error } = await supabaseClient.from('profiles').update({ suspended_until: until, suspension_reason: reason || 'Sin motivo' }).eq('id', userId);
+    if (error) { showToast('Error: ' + error.message, 'error'); return; }
+    if (profilesCache[userId]) { profilesCache[userId].suspended_until = until; profilesCache[userId].suspension_reason = reason || 'Sin motivo'; }
+    closeSmallModal();
+    renderAdmin();
+    showToast('Usuario suspendido ' + days + 'd ⏸️', 'success');
+  });
+}
+async function adminBanUser(userId) {
+  const body = '<input type="text" id="banReasonInput" placeholder="Motivo del baneo permanente..." maxlength="150">';
+  openSmallModal('🚫 Banear permanentemente', body, 'Banear', async function(){
+    const reason = (document.getElementById('banReasonInput').value || '').trim();
+    const ok = await showConfirm({ title: '🚫 Confirmar baneo', message: '¿Banear permanentemente a este usuario?', okText: 'Sí, banear' });
+    if (!ok) return;
+    const { error } = await supabaseClient.from('profiles').update({ is_banned: true, ban_reason: reason || 'Sin motivo', suspended_until: null, suspension_reason: null }).eq('id', userId);
+    if (error) { showToast('Error: ' + error.message, 'error'); return; }
+    if (profilesCache[userId]) { profilesCache[userId].is_banned = true; profilesCache[userId].ban_reason = reason || 'Sin motivo'; }
+    closeSmallModal();
+    renderAdmin();
+    showToast('Usuario baneado 🚫', 'success');
+  });
+}
+async function adminClearSanction(userId) {
+  const ok = await showConfirm({ title: '🔓 Quitar sanción', message: '¿Quitar suspensión/baneo a este usuario?', okText: 'Sí, quitar' });
+  if (!ok) return;
+  const { error } = await supabaseClient.from('profiles').update({ is_banned: false, ban_reason: null, suspended_until: null, suspension_reason: null }).eq('id', userId);
+  if (error) { showToast('Error: ' + error.message, 'error'); return; }
+  if (profilesCache[userId]) { profilesCache[userId].is_banned = false; profilesCache[userId].suspended_until = null; }
+  renderAdmin();
+  showToast('Sanción quitada 🔓', 'success');
+}
+async function adminDeleteUser(userId) {
+  if (String(userId) === String(session.user.id)) { showToast('No puedes borrarte a ti mismo desde aquí', 'warning'); return; }
+  const ok1 = await showConfirm({ title: '⚠️ Eliminar cuenta', message: '¿Eliminar TODOS los datos de este usuario?', okText: 'Sí, continuar' });
+  if (!ok1) return;
+  const ok2 = await showConfirm({ title: '⚠️⚠️ Última confirmación', message: '¿100% seguro? No se puede deshacer.', okText: 'Sí, eliminar todo' });
+  if (!ok2) return;
+  const target = profilesCache[userId];
+  const handle = target ? target.username : null;
+  try {
+    if (handle) {
+      const { data: likedPosts } = await supabaseClient.from('posts').select('id, liked_by').contains('liked_by', [handle]);
+      for (const p of (likedPosts || [])) {
+        const newLiked = (p.liked_by || []).filter(function(h){ return h !== handle; });
+        await supabaseClient.from('posts').update({ liked_by: newLiked }).eq('id', p.id);
+      }
+      const { data: likedGallery } = await supabaseClient.from('gallery').select('id, liked_by').contains('liked_by', [handle]);
+      for (const g of (likedGallery || [])) {
+        const newLiked = (g.liked_by || []).filter(function(h){ return h !== handle; });
+        await supabaseClient.from('gallery').update({ liked_by: newLiked }).eq('id', g.id);
+      }
+      const { data: joinedForums } = await supabaseClient.from('forums').select('id, members').contains('members', [handle]);
+      for (const f of (joinedForums || [])) {
+        const newMembers = (f.members || []).filter(function(h){ return h !== handle; });
+        await supabaseClient.from('forums').update({ members: newMembers }).eq('id', f.id);
+      }
+    }
+    await supabaseClient.from('posts').delete().eq('user_id', userId);
+    await supabaseClient.from('comments').delete().eq('user_id', userId);
+    await supabaseClient.from('forums').delete().eq('creator_id', userId);
+    await supabaseClient.from('gallery').delete().eq('user_id', userId);
+    await supabaseClient.from('notifications').delete().eq('user_id', userId);
+    await supabaseClient.from('usernames').delete().eq('user_id', userId);
+    await supabaseClient.from('blocks').delete().eq('blocker_id', userId);
+    await supabaseClient.from('blocks').delete().eq('blocked_id', userId);
+    await supabaseClient.from('verification_requests').delete().eq('user_id', userId);
+    await supabaseClient.from('reports').delete().eq('reporter_id', userId);
+    await supabaseClient.from('profiles').delete().eq('id', userId);
+    delete profilesCache[userId];
+    await loadAllData();
+    renderAdmin();
+    renderPosts();
+    showToast('Cuenta eliminada', 'success');
+  } catch (err) { showToast('Error: ' + err.message, 'error'); }
+}
+async function adminDeleteReportedContent(reportId) {
+  const r = reportsList.find(function(x){ return Number(x.id) === Number(reportId); });
+  if (!r) return;
+  const ok = await showConfirm({ title: '🗑️ Borrar contenido', message: '¿Borrar el contenido denunciado?', okText: 'Sí, borrar' });
+  if (!ok) return;
+  try {
+    if (r.target_type === 'post') await supabaseClient.from('posts').delete().eq('id', r.target_id);
+    else if (r.target_type === 'comment') await supabaseClient.from('comments').delete().eq('id', r.target_id);
+    else if (r.target_type === 'gallery') await supabaseClient.from('gallery').delete().eq('id', r.target_id);
+    await supabaseClient.from('reports').update({ status: 'resolved' }).eq('id', r.id);
+    await loadReports();
+    await loadPosts();
+    await loadAllComments();
+    await loadGallery();
+    renderPosts(); renderForumPosts(); renderGallery(); renderAdmin();
+    showToast('Contenido borrado y denuncia resuelta ✅', 'success');
+  } catch (err) { showToast('Error: ' + err.message, 'error'); }
+}
+async function adminResolveReport(reportId) {
+  await supabaseClient.from('reports').update({ status: 'resolved' }).eq('id', reportId);
+  await loadReports();
+  renderAdmin();
+  showToast('Denuncia marcada como resuelta ✅', 'success');
+}
+
 // ======================== NAVEGACIÓN ========================
 function showSection(id) {
+  if (id === 'admin' && !isMineAdmin()) return;
   document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
   document.querySelectorAll('.nav-btn').forEach(function(b){ b.classList.remove('active'); });
   document.getElementById(id).classList.add('active');
@@ -1896,6 +2520,7 @@ function showSection(id) {
   if (id === 'menu') renderPosts();
   if (id === 'foros') renderForums();
   if (id === 'galeria') renderGallery();
+  if (id === 'admin') { loadVerificationRequests().then(loadReports).then(renderAdmin); }
   closeSearchDropdown();
   if (initialLoadDone && ['menu','foros','galeria','perfil'].indexOf(id) !== -1) {
     localStorage.setItem('ratweb-last-section', id);
@@ -1943,9 +2568,8 @@ async function executeGlobalSearch(q) {
   const matchForums = forums.filter(function(f){ return !shouldHideForum(f) && ((f.title || '').toLowerCase().indexOf(q) !== -1 || (f.category || '').toLowerCase().indexOf(q) !== -1 || (f.tags || []).some(function(t){ return t.toLowerCase().indexOf(q) !== -1; })); }).slice(0, 8);
   const matchGallery = gallery.filter(function(g){ return g.visibility !== 'private' && !shouldHideContent(g.user_id) && ((g.title || '').toLowerCase().indexOf(q) !== -1 || (g.category || '').toLowerCase().indexOf(q) !== -1); }).slice(0, 8);
   try {
-    const { data: usersData, error: usersError } = await supabaseClient.from('profiles').select('id, username, display_name, avatar_url, bio').or('display_name.ilike.%' + q + '%,username.ilike.%' + q + '%').eq('is_setup_complete', true).limit(8);
+    const { data: usersData, error: usersError } = await supabaseClient.from('profiles').select('id, username, display_name, avatar_url, bio, is_verified').or('display_name.ilike.%' + q + '%,username.ilike.%' + q + '%').eq('is_setup_complete', true).limit(8);
     if (!usersError && usersData) {
-      // 🆕 Incluimos TAMBIÉN a los bloqueados (para poder entrar y desbloquear)
       usersData.forEach(function(u){ matchUsers.push(u); });
     }
   } catch (e) { console.error(e); }
@@ -1965,9 +2589,10 @@ function renderSearchResults(users, posts, forums, gallery, q) {
     html += '<div class="search-group-title">👤 Usuarios</div>';
     html += users.map(function(u){
       const isBlk = isBlocked(u.id);
+      const ver = (u.is_verified || (profilesCache[u.id] && profilesCache[u.id].is_verified)) ? ' <span class="verified-badge">✓</span>' : '';
       return '<div class="search-result-item" onclick="closeSearchDropdown(); openUserProfile(\'' + u.id + '\')">' +
         '<img class="search-result-avatar" src="' + escapeHtml(isBlk ? DEFAULT_AVATAR : (u.avatar_url || DEFAULT_AVATAR)) + '">' +
-        '<div class="search-result-info"><div class="search-result-title">' + (isBlk ? '🚫 ' + escapeHtml(u.display_name || 'Usuario bloqueado') : escapeHtml(u.display_name || '')) + '</div><div class="search-result-sub">' + escapeHtml(u.username || '') + (isBlk ? ' · Bloqueado (toca para desbloquear)' : (u.bio ? ' · ' + escapeHtml(u.bio.slice(0, 40)) : '')) + '</div></div>' +
+        '<div class="search-result-info"><div class="search-result-title">' + (isBlk ? '🚫 ' + escapeHtml(u.display_name || 'Usuario bloqueado') : escapeHtml(u.display_name || '') + ver) + '</div><div class="search-result-sub">' + escapeHtml(u.username || '') + (isBlk ? ' · Bloqueado (toca para desbloquear)' : (u.bio ? ' · ' + escapeHtml(u.bio.slice(0, 40)) : '')) + '</div></div>' +
       '</div>';
     }).join('');
   }
@@ -1976,9 +2601,10 @@ function renderSearchResults(users, posts, forums, gallery, q) {
     html += posts.map(function(p){
       const preview = (p.content || '').slice(0, 50);
       const a = getAuthorInfo(p);
+      const ver = a.is_verified ? ' <span class="verified-badge">✓</span>' : '';
       return '<div class="search-result-item" onclick="closeSearchDropdown(); navigateToPost(\'' + p.id + '\')">' +
         (p.media_url && p.media_type === 'image' ? '<img class="search-result-thumb" src="' + p.media_url + '">' : '<div class="search-result-icon">📝</div>') +
-        '<div class="search-result-info"><div class="search-result-title">' + escapeHtml(preview) + '</div><div class="search-result-sub">' + escapeHtml(a.display_name) + ' (' + escapeHtml(a.username) + ')</div></div>' +
+        '<div class="search-result-info"><div class="search-result-title">' + escapeHtml(preview) + '</div><div class="search-result-sub">' + escapeHtml(a.display_name) + ver + ' (' + escapeHtml(a.username) + ')</div></div>' +
       '</div>';
     }).join('');
   }
@@ -2018,6 +2644,10 @@ document.addEventListener('click', function(e){
   const input = document.getElementById('searchInput');
   if (dd && dd.classList.contains('open') && !dd.contains(e.target) && e.target !== input) {
     closeSearchDropdown();
+  }
+  // cerrar menús de post
+  if (!e.target.closest('.options-menu') && !e.target.classList.contains('post-options-btn')) {
+    document.querySelectorAll('.options-menu').forEach(function(m){ m.style.display = 'none'; });
   }
 });
 
