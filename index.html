@@ -48,7 +48,7 @@ body { background-color: var(--bg); color: var(--text); display: flex; flex-dire
 .setup-error.show { display: block; }
 .btn-primary { background: var(--primary); color: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 10px; font-weight: bold; font-size: 13px; cursor: pointer; font-family: inherit; }
 .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-header { background-color: var(--bg-header); border-bottom: 4px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; height: 55px; flex-shrink: 0; gap: 8px; }
+header { background-color: var(--bg-header); border-bottom: 4px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; height: 55px; flex-shrink: 0; gap: 8px; position: relative; z-index: 50; }
 .logo-text { font-size: 20px; font-weight: bold; color: var(--text-accent); font-family: 'Georgia', serif; font-style: italic; }
 .search-bar { background-color: var(--bg-input); border: 2px solid var(--border); border-radius: 16px; padding: 2px 8px; flex: 1; min-width: 80px; }
 .search-bar input { border: none; outline: none; width: 100%; font-size: 11px; background: transparent; font-family: inherit; color: var(--text); }
@@ -74,6 +74,24 @@ header { background-color: var(--bg-header); border-bottom: 4px solid var(--bord
 .notif-message strong { color: var(--text-accent); }
 .notif-time { font-size: 9.5px; color: var(--text-muted); margin-top: 3px; font-style: italic; }
 .notif-empty { padding: 25px 15px; text-align: center; color: var(--text-muted); font-size: 11px; }
+
+.search-results-dropdown { display: none; position: absolute; top: 52px; left: 50%; transform: translateX(-50%); width: 92vw; max-width: 460px; max-height: 70vh; background: var(--bg-card); border: 2px solid var(--border); border-radius: 12px; box-shadow: 4px 4px 0px var(--border); z-index: 9998; overflow: hidden; flex-direction: column; }
+.search-results-dropdown.open { display: flex; }
+.search-results-tabs { display: flex; gap: 4px; padding: 8px; border-bottom: 2px solid var(--border); background: var(--bg-header); overflow-x: auto; }
+.search-tab { background: var(--bg-input); color: var(--text); border: 1.5px solid var(--border); border-radius: 8px; padding: 4px 8px; font-size: 10px; font-weight: bold; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.search-tab.active { background: var(--primary); color: #fff; }
+.search-results-list { overflow-y: auto; max-height: 55vh; }
+.search-group-title { font-size: 10px; font-weight: bold; color: var(--text-accent); text-transform: uppercase; padding: 8px 12px 4px 12px; background: var(--bg-reply); border-bottom: 1px solid var(--border-soft); }
+.search-result-item { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border-soft); cursor: pointer; transition: background 0.2s; }
+.search-result-item:hover { background: var(--stat-bg); }
+.search-result-avatar { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--border); object-fit: cover; background: var(--primary); flex-shrink: 0; }
+.search-result-thumb { width: 40px; height: 40px; border-radius: 6px; border: 1.5px solid var(--border); object-fit: cover; flex-shrink: 0; background: var(--bg-nav); }
+.search-result-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--bg-forum); border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.search-result-info { flex: 1; min-width: 0; }
+.search-result-title { font-size: 11px; font-weight: bold; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search-result-sub { font-size: 9.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search-empty { padding: 20px 12px; text-align: center; color: var(--text-muted); font-size: 11px; }
+
 .layout { display: flex; flex: 1; height: calc(100vh - 55px); height: calc(100dvh - 55px); min-height: 0; min-width: 0; }
 nav { width: 75px; background-color: var(--bg-nav); border-right: 3px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
 .nav-btn { padding: 12px 4px; border-bottom: 2px solid var(--border-soft); font-weight: bold; font-size: 11px; color: var(--text); cursor: pointer; text-align: center; word-break: break-word; }
@@ -84,7 +102,8 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .create-box { background-color: var(--bg-card); border: 2px solid var(--border); border-radius: 14px; padding: 8px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; min-width: 0; }
 .create-box input, .create-box textarea, .create-box select { width: 100%; border: 2px solid var(--border-soft); border-radius: 8px; padding: 6px; font-size: 11px; outline: none; font-family: inherit; background: var(--bg-input); color: var(--text); }
 .create-box textarea { height: 45px; resize: none; }
-.btn-publish { background-color: var(--primary); color: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 6px 12px; font-weight: bold; font-size: 11px; cursor: pointer; font-family: inherit; }
+.btn-publish { background-color: var(--primary); color: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 6px 12px; font-weight: bold; font-size: 11px; cursor: pointer; font-family: inherit; transition: transform 0.1s, opacity 0.2s; }
+.btn-publish:active { transform: scale(0.96); }
 .btn-publish:disabled { background-color: #666; color: #aaa; border-color: #444; cursor: not-allowed; }
 .file-label { background-color: var(--bg-tag); color: var(--text); border: 2px solid var(--border); border-radius: 10px; padding: 4px 8px; font-size: 10px; font-weight: bold; cursor: pointer; display: inline-block; }
 .btn-back { background-color: var(--bg-nav); color: var(--text); border: 2px solid var(--border); border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: bold; cursor: pointer; align-self: flex-start; flex-shrink: 0; }
@@ -93,7 +112,7 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .preview-attachment img, .preview-attachment video { max-width: 100%; max-height: 120px; border-radius: 6px; display: block; margin: 0 auto; }
 .preview-attachment .preview-info { font-size: 9.5px; color: var(--text-muted); text-align: center; margin-top: 2px; word-break: break-all; }
 .preview-attachment .preview-remove { position: absolute; top: 4px; right: 4px; background: var(--danger); color: #fff; border: 1.5px solid var(--border); border-radius: 50%; width: 22px; height: 22px; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1; }
-.post-card { display: flex; gap: 6px; align-items: flex-start; position: relative; min-width: 0; }
+.post-card { display: flex; gap: 6px; align-items: flex-start; position: relative; min-width: 0; animation: fadeInUp 0.25s ease; }
 .avatar-circle { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border); object-fit: cover; background-color: var(--primary); flex-shrink: 0; cursor: pointer; }
 .post-bubble { background-color: var(--bg-bubble); border: 2px solid var(--border); border-radius: 14px; padding: 8px; flex: 1; position: relative; min-width: 0; }
 .post-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
@@ -107,11 +126,12 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .post-content { font-size: 12px; color: var(--text); line-height: 1.3; word-break: break-word; }
 .post-media { margin-top: 6px; max-width: 100%; max-height: 400px; border: 2px solid var(--border); border-radius: 8px; display: block; cursor: pointer; object-fit: contain; }
 .post-actions { display: flex; gap: 12px; margin-top: 6px; font-size: 11px; font-weight: bold; color: var(--text); }
-.action-btn { cursor: pointer; user-select: none; }
+.action-btn { cursor: pointer; user-select: none; transition: transform 0.15s; display: inline-block; }
+.action-btn:active { transform: scale(1.3); }
 .action-btn.liked { color: var(--primary); }
 .replies-box { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); flex-direction: column; gap: 6px; }
 .replies-box.open { display: flex; }
-.reply-item { background-color: var(--bg-card); border: 1.5px solid var(--border); border-radius: 10px; padding: 6px 8px; font-size: 11px; display: flex; flex-direction: column; gap: 4px; color: var(--text); min-width: 0; }
+.reply-item { background-color: var(--bg-card); border: 1.5px solid var(--border); border-radius: 10px; padding: 6px 8px; font-size: 11px; display: flex; flex-direction: column; gap: 4px; color: var(--text); min-width: 0; animation: fadeInUp 0.2s ease; }
 .reply-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
 .reply-user-wrap { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; min-width: 0; }
 .reply-author { font-weight: bold; font-size: 11px; color: var(--text); cursor: pointer; }
@@ -124,7 +144,7 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .reply-input-wrapper { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; background: var(--bg-reply); border: 1.5px solid var(--border); border-radius: 10px; padding: 6px; }
 .reply-input-row { display: flex; gap: 4px; align-items: center; }
 .reply-input-row input[type="text"] { flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 8px; padding: 4px 6px; font-size: 11px; outline: none; font-family: inherit; background: var(--bg-input); color: var(--text); }
-.forum-card { background-color: var(--bg-forum); border: 2px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; min-width: 0; }
+.forum-card { background-color: var(--bg-forum); border: 2px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; min-width: 0; animation: fadeInUp 0.25s ease; }
 .forum-header-container { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
 .forum-stats-box { display: flex; flex-wrap: wrap; gap: 10px; font-size: 10px; font-weight: bold; color: var(--text); background: rgba(255,255,255,0.15); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); align-self: flex-start; }
 .btn-join-forum { background-color: var(--primary); color: #fff; border: 2px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 10.5px; font-weight: bold; cursor: pointer; font-family: inherit; }
@@ -139,56 +159,25 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .forum-limit-counter { font-size: 10px; font-weight: bold; color: var(--success); }
 .forum-limit-counter.limit-reached { color: var(--primary); }
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; margin-top: 6px; }
-.polaroid-card { background-color: var(--bg-card); border: 2px solid var(--border); border-radius: 6px; padding: 4px; display: flex; flex-direction: column; align-items: center; position: relative; color: var(--text); min-width: 0; }
+.polaroid-card { background-color: var(--bg-card); border: 2px solid var(--border); border-radius: 6px; padding: 4px; display: flex; flex-direction: column; align-items: center; position: relative; color: var(--text); min-width: 0; animation: fadeInUp 0.25s ease; }
 .polaroid-img { width: 100%; height: 90px; object-fit: cover; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
 .polaroid-caption { font-size: 10px; font-weight: bold; margin-top: 4px; text-align: center; word-break: break-word; color: var(--text); }
 .polaroid-tag { font-size: 8px; background: var(--bg-tag); border: 1px solid var(--border); border-radius: 4px; padding: 1px 4px; margin-top: 2px; color: var(--text); }
 .polaroid-delete-btn { position: absolute; top: 4px; right: 4px; background: var(--danger); color: #fff; border: 1.5px solid var(--border); border-radius: 50%; width: 20px; height: 20px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; z-index: 2; }
-.polaroid-like-btn { font-size: 10px; font-weight: bold; margin-top: 4px; cursor: pointer; user-select: none; color: var(--text); }
+.polaroid-like-btn { font-size: 10px; font-weight: bold; margin-top: 4px; cursor: pointer; user-select: none; color: var(--text); transition: transform 0.15s; }
+.polaroid-like-btn:active { transform: scale(1.3); }
 .polaroid-like-btn.liked { color: var(--primary); }
 .visibility-selector { display: flex; gap: 10px; font-size: 11px; font-weight: bold; align-items: center; color: var(--text); flex-wrap: wrap; }
 .visibility-selector label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
 
-/* ===== PERFIL ===== */
-.profile-card { 
-  background-color: var(--bg-card); 
-  border: 2px solid var(--border); 
-  border-radius: 14px; 
-  display: flex; 
-  flex-direction: column; 
-  width: 100%; 
-  min-width: 0;
-  overflow: visible;
-}
-.profile-banner { 
-  height: 100px; 
-  min-height: 100px; 
-  max-height: 100px;
-  flex-shrink: 0; 
-  background-color: var(--primary); 
-  background-size: cover; 
-  background-position: center; 
-  border-bottom: 2px solid var(--border); 
-  position: relative; 
-  width: 100%;
-  border-top-left-radius: 12px; 
-  border-top-right-radius: 12px;
-  overflow: hidden;
-}
+.profile-card { background-color: var(--bg-card); border: 2px solid var(--border); border-radius: 14px; display: flex; flex-direction: column; width: 100%; min-width: 0; overflow: visible; }
+.profile-banner { height: 100px; min-height: 100px; max-height: 100px; flex-shrink: 0; background-color: var(--primary); background-size: cover; background-position: center; border-bottom: 2px solid var(--border); position: relative; width: 100%; border-top-left-radius: 12px; border-top-right-radius: 12px; overflow: hidden; }
 .profile-edit-banner-btn { position: absolute; bottom: 6px; right: 6px; background: var(--bg-card); color: var(--text); border: 2px solid var(--border); border-radius: 8px; padding: 3px 6px; font-size: 12px; cursor: pointer; z-index: 10; }
 .profile-avatar-row { display: flex; padding: 0 12px; margin-top: -34px; position: relative; z-index: 2; flex-shrink: 0; }
 .profile-avatar-wrap { position: relative; width: 70px; height: 70px; flex-shrink: 0; }
 .profile-avatar { width: 70px; height: 70px; border-radius: 50%; border: 3px solid var(--bg-card); outline: 2px solid var(--border); object-fit: cover; background-color: var(--primary); }
 .profile-edit-avatar-btn { position: absolute; bottom: -2px; right: -2px; background: var(--bg-card); color: var(--text); border: 2px solid var(--border); border-radius: 50%; width: 22px; height: 22px; font-size: 11px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; }
-.profile-info { 
-  padding: 10px 12px 14px 12px; 
-  display: flex; 
-  flex-direction: column; 
-  gap: 4px; 
-  min-width: 0; 
-  flex-shrink: 0;
-  overflow: visible;
-}
+.profile-info { padding: 10px 12px 14px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; flex-shrink: 0; overflow: visible; }
 .profile-name-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; min-width: 0; flex-wrap: wrap; }
 .profile-display-name { font-weight: bold; font-size: 14px; color: var(--text); word-break: break-word; }
 .profile-username { font-size: 11px; color: var(--text-accent); font-weight: bold; word-break: break-word; }
@@ -203,8 +192,6 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .profile-posts-section { margin-top: 14px; }
 .profile-posts-title { font-weight: bold; font-size: 12px; margin-bottom: 8px; color: var(--text); }
 .profile-posts-list { display: flex; flex-direction: column; gap: 10px; }
-
-/* ===== Editar nombre y username ===== */
 .profile-edit-pencil { cursor: pointer; font-size: 12px; margin-left: 4px; user-select: none; }
 .profile-edit-box { display: flex; gap: 4px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
 .profile-edit-box input { flex: 1; min-width: 100px; border: 1.5px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; font-family: inherit; background: var(--bg-input); color: var(--text); }
@@ -229,6 +216,71 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .btn-save-edit:disabled { opacity: 0.5; cursor: not-allowed; }
 .edit-forum-error { color: var(--danger); font-size: 11px; font-weight: bold; background: rgba(231,76,60,0.15); padding: 6px; border-radius: 6px; border: 1px solid var(--danger); display: none; text-align: center; }
 .edit-forum-error.show { display: block; }
+
+@keyframes targetFlash {
+  0% { box-shadow: 0 0 0 0 rgba(181,101,101,0.0); background-color: var(--bg-bubble); }
+  25% { box-shadow: 0 0 0 4px rgba(181,101,101,0.45); background-color: #ffe7ec; }
+  70% { box-shadow: 0 0 0 4px rgba(181,101,101,0.25); background-color: var(--bg-bubble); }
+  100% { box-shadow: 0 0 0 0 rgba(181,101,101,0.0); background-color: var(--bg-bubble); }
+}
+.highlight-target .post-bubble { animation: targetFlash 1.6s ease; }
+.highlight-target .reply-item { animation: targetFlash 1.6s ease; }
+.highlight-target { scroll-margin-top: 12px; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(30px) scale(0.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to { opacity: 0; transform: translateX(30px) scale(0.9); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.skeleton-card { background-color: var(--bg-card); border: 2px solid var(--border-soft); border-radius: 14px; padding: 10px; display: flex; gap: 8px; align-items: flex-start; }
+.skeleton-circle { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(90deg, var(--border-soft) 0px, var(--bg-nav) 40px, var(--border-soft) 80px); background-size: 400px 100%; animation: shimmer 1.4s infinite linear; }
+.skeleton-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.skeleton-line { height: 10px; border-radius: 4px; background: linear-gradient(90deg, var(--border-soft) 0px, var(--bg-nav) 40px, var(--border-soft) 80px); background-size: 400px 100%; animation: shimmer 1.4s infinite linear; }
+.skeleton-line.w60 { width: 60%; }
+.skeleton-line.w40 { width: 40%; }
+.skeleton-line.w80 { width: 80%; }
+.skeleton-card.forum-skel { background-color: var(--bg-forum); }
+.skeleton-card.polaroid-skel { display: flex; flex-direction: column; align-items: center; padding: 6px; }
+.skeleton-polaroid-img { width: 100%; height: 90px; border-radius: 4px; background: linear-gradient(90deg, var(--border-soft) 0px, var(--bg-nav) 40px, var(--border-soft) 80px); background-size: 400px 100%; animation: shimmer 1.4s infinite linear; }
+
+.toast-container { position: fixed; bottom: 16px; right: 16px; z-index: 20000; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; pointer-events: none; max-width: calc(100vw - 32px); }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: 8px; background: var(--bg-card); color: var(--text); border: 2px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 12px; font-weight: bold; box-shadow: 4px 4px 0px var(--border); animation: toastIn 0.28s ease; max-width: 320px; word-break: break-word; cursor: pointer; }
+.toast.out { animation: toastOut 0.25s ease forwards; }
+.toast-icon { font-size: 16px; flex-shrink: 0; }
+.toast.success { border-left: 6px solid var(--success); }
+.toast.error { border-left: 6px solid var(--danger); }
+.toast.warning { border-left: 6px solid #d9a441; }
+.toast.info { border-left: 6px solid var(--primary); }
+@media (max-width: 500px) {
+  .toast-container { bottom: 12px; right: 12px; left: 12px; align-items: stretch; }
+  .toast { max-width: 100%; }
+}
+
+.confirm-overlay { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background-color: rgba(0,0,0,0.75); z-index: 20001; justify-content: center; align-items: center; padding: 16px; }
+.confirm-overlay.show { display: flex; }
+.confirm-card { background: var(--bg-card); border: 3px solid var(--border); border-radius: 16px; padding: 20px; width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 12px; box-shadow: 4px 4px 0px var(--border); animation: popIn 0.2s ease; text-align: center; }
+.confirm-title { font-size: 16px; font-weight: bold; color: var(--text-accent); font-family: 'Georgia', serif; font-style: italic; }
+.confirm-message { font-size: 12px; color: var(--text-soft); line-height: 1.4; word-break: break-word; }
+.confirm-buttons { display: flex; gap: 8px; margin-top: 4px; }
+.confirm-buttons button { flex: 1; padding: 10px; font-weight: bold; font-size: 12px; cursor: pointer; font-family: inherit; border-radius: 10px; border: 2px solid var(--border); }
+.btn-confirm-cancel { background: var(--bg-nav); color: var(--text); }
+.btn-confirm-ok { background: var(--danger); color: #fff; }
 </style>
 </head>
 <body>
@@ -267,7 +319,7 @@ Iniciar sesión con Google
 
 <header id="appHeader" style="display:none;">
 <div class="logo-text">RatWeb</div>
-<div class="search-bar"><input type="text" id="searchInput" placeholder="Buscar..." oninput="handleSearch()"></div>
+<div class="search-bar"><input type="text" id="searchInput" placeholder="Buscar usuarios, posts, foros..." oninput="handleSearch()" onfocus="openSearchDropdown()" autocomplete="off"></div>
 <div class="user-header-profile">
 <button class="btn-icon-header" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
 <button class="btn-icon-header" id="notifBtn" onclick="toggleNotifDropdown(event)" title="Notificaciones">
@@ -287,6 +339,17 @@ Iniciar sesión con Google
 </div>
 </div>
 </header>
+
+<div class="search-results-dropdown" id="searchDropdown">
+  <div class="search-results-tabs" id="searchTabs">
+    <button class="search-tab active" data-tab="all" onclick="setSearchTab('all')">Todo</button>
+    <button class="search-tab" data-tab="users" onclick="setSearchTab('users')">👤 Usuarios</button>
+    <button class="search-tab" data-tab="posts" onclick="setSearchTab('posts')">📝 Posts</button>
+    <button class="search-tab" data-tab="forums" onclick="setSearchTab('forums')">🧀 Foros</button>
+    <button class="search-tab" data-tab="gallery" onclick="setSearchTab('gallery')">🖼️ Galería</button>
+  </div>
+  <div class="search-results-list" id="searchResultsList"></div>
+</div>
 
 <div class="layout" id="appLayout" style="display:none;">
 <nav>
@@ -373,14 +436,12 @@ Iniciar sesión con Google
 <button class="btn-back hidden" id="profileBackBtn" onclick="backFromUserProfile()">⬅ Volver</button>
 <div class="profile-card">
   <div class="profile-banner" id="profileBanner">
-    <!-- SOLUCIÓN MÓVIL: label con for="" y input oculto con opacity:0 -->
     <label class="profile-edit-banner-btn" id="editBannerBtn" title="Cambiar banner" for="bannerFile">🖼️</label>
     <input type="file" id="bannerFile" accept="image/*" style="position:absolute; width:0; height:0; opacity:0; overflow:hidden;" onchange="changeBanner(event)">
   </div>
   <div class="profile-avatar-row">
     <div class="profile-avatar-wrap">
       <img id="profileAvatarImg" class="profile-avatar">
-      <!-- SOLUCIÓN MÓVIL: label con for="" y input oculto con opacity:0 -->
       <label class="profile-edit-avatar-btn" id="editAvatarBtn" title="Cambiar foto" for="profileAvatarFile">🖼️</label>
       <input type="file" id="profileAvatarFile" accept="image/*" style="position:absolute; width:0; height:0; opacity:0; overflow:hidden;" onchange="changeProfileAvatar(event)">
     </div>
@@ -453,6 +514,19 @@ Iniciar sesión con Google
   </div>
 </div>
 
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-card">
+    <div class="confirm-title" id="confirmTitle">¿Seguro?</div>
+    <div class="confirm-message" id="confirmMessage"></div>
+    <div class="confirm-buttons">
+      <button class="btn-confirm-cancel" id="confirmCancelBtn" onclick="closeConfirm(false)">Cancelar</button>
+      <button class="btn-confirm-ok" id="confirmOkBtn" onclick="closeConfirm(true)">Confirmar</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const SUPABASE_URL = 'https://lpewvyxwkooqzkkzkrgy.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_kEiaZfFInSjVt4D-ZGGjfQ_EdXGxF96';
@@ -480,6 +554,53 @@ let realtimeChannel = null;
 let notifChannel = null;
 let notifications = [];
 let viewingUserId = null;
+let searchTab = 'all';
+let confirmResolver = null;
+let initialLoadDone = false;
+
+// ======================== TOASTS ========================
+function showToast(message, type, duration) {
+  type = type || 'info';
+  duration = duration || 3000;
+  const container = document.getElementById('toastContainer');
+  if (!container) return;
+  const icons = { success: '✅', error: '⚠️', warning: '🟡', info: '💡' };
+  const toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  toast.innerHTML = '<span class="toast-icon">' + (icons[type] || '💡') + '</span><span>' + escapeHtml(message) + '</span>';
+  toast.onclick = function(){ dismissToast(toast); };
+  container.appendChild(toast);
+  const timeout = setTimeout(function(){ dismissToast(toast); }, duration);
+  toast._timeout = timeout;
+}
+function dismissToast(toast) {
+  if (!toast || !toast.parentNode) return;
+  clearTimeout(toast._timeout);
+  toast.classList.add('out');
+  setTimeout(function(){ if (toast.parentNode) toast.parentNode.removeChild(toast); }, 250);
+}
+
+// ======================== CONFIRM MODAL ========================
+function showConfirm(opts) {
+  return new Promise(function(resolve){
+    confirmResolver = resolve;
+    document.getElementById('confirmTitle').textContent = opts.title || '¿Seguro?';
+    document.getElementById('confirmMessage').textContent = opts.message || '';
+    document.getElementById('confirmOkBtn').textContent = opts.okText || 'Confirmar';
+    document.getElementById('confirmCancelBtn').textContent = opts.cancelText || 'Cancelar';
+    document.getElementById('confirmOverlay').classList.add('show');
+  });
+}
+function closeConfirm(result) {
+  document.getElementById('confirmOverlay').classList.remove('show');
+  if (confirmResolver) { const r = confirmResolver; confirmResolver = null; r(!!result); }
+}
+document.getElementById('confirmOverlay').addEventListener('click', function(e){
+  if (e.target === this) closeConfirm(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && document.getElementById('confirmOverlay').classList.contains('show')) closeConfirm(false);
+});
 
 // ======================== TEMA ========================
 function applyTheme(theme) {
@@ -530,6 +651,46 @@ function timeAgo(ts) {
   if (s < 604800) return 'hace ' + Math.floor(s / 86400) + 'd';
   return new Date(ts).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
 }
+function setBtnLoading(btn, loading, loadingText) {
+  if (!btn) return;
+  if (loading) {
+    btn._origText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = loadingText || 'Cargando...';
+  } else {
+    btn.disabled = false;
+    if (btn._origText) btn.textContent = btn._origText;
+  }
+}
+
+// ======================== SKELETONS ========================
+function renderFeedSkeletons(count) {
+  const listEl = document.getElementById('feedList');
+  if (!listEl) return;
+  let html = '';
+  for (let i = 0; i < (count || 3); i++) {
+    html += '<div class="skeleton-card"><div class="skeleton-circle"></div><div class="skeleton-lines"><div class="skeleton-line w40"></div><div class="skeleton-line w80"></div><div class="skeleton-line w60"></div></div></div>';
+  }
+  listEl.innerHTML = html;
+}
+function renderForumSkeletons(count) {
+  const listEl = document.getElementById('forumsList');
+  if (!listEl) return;
+  let html = '';
+  for (let i = 0; i < (count || 3); i++) {
+    html += '<div class="skeleton-card forum-skel"><div class="skeleton-lines"><div class="skeleton-line w40"></div><div class="skeleton-line w80"></div><div class="skeleton-line w60"></div></div></div>';
+  }
+  listEl.innerHTML = html;
+}
+function renderGallerySkeletons(count) {
+  const container = document.getElementById('galleryContainer');
+  if (!container) return;
+  let html = '';
+  for (let i = 0; i < (count || 6); i++) {
+    html += '<div class="skeleton-card polaroid-skel"><div class="skeleton-polaroid-img"></div><div class="skeleton-line w80" style="margin-top:6px;"></div></div>';
+  }
+  container.innerHTML = html;
+}
 
 // ======================== NOTIFICACIONES ========================
 async function loadNotifications() {
@@ -548,7 +709,7 @@ function renderNotifications() {
   else { badge.style.display = 'none'; }
   if (notifications.length === 0) { list.innerHTML = '<div class="notif-empty">Sin notificaciones aún 🐭</div>'; return; }
   list.innerHTML = notifications.map(function(n){
-    const icon = n.type === 'post_like' ? '🐾' : n.type === 'post_reply' ? '💬' : n.type === 'comment_reply' ? '↩️' : '🔔';
+    const icon = n.type === 'post_like' ? '🐾' : n.type === 'post_reply' ? '💬' : n.type === 'comment_reply' ? '↩️' : n.type === 'gallery_like' ? '🖼️' : '🔔';
     return '<div class="notif-item ' + (n.is_read ? '' : 'unread') + '" onclick="openNotification(\'' + n.id + '\')"><div class="notif-icon">' + icon + '</div><div class="notif-content"><div class="notif-message"><strong>' + escapeHtml(n.from_handle) + '</strong> ' + escapeHtml(n.message) + '</div><div class="notif-time">' + timeAgo(n.created_at) + '</div></div></div>';
   }).join('');
 }
@@ -558,6 +719,7 @@ function toggleNotifDropdown(event) {
   if (!dd) return;
   const isOpen = dd.classList.contains('open');
   dd.classList.toggle('open');
+  if (dd.classList.contains('open')) closeSearchDropdown();
   if (!isOpen) setTimeout(function(){ document.addEventListener('click', closeNotifOnClickOutside); }, 50);
 }
 function closeNotifOnClickOutside(e) {
@@ -568,20 +730,77 @@ function closeNotifOnClickOutside(e) {
     document.removeEventListener('click', closeNotifOnClickOutside);
   }
 }
+
 async function openNotification(notifId) {
   const n = notifications.find(function(x){ return String(x.id) === String(notifId); });
-  if (n && !n.is_read) {
+  if (!n) return;
+  if (!n.is_read) {
     await supabaseClient.from('notifications').update({ is_read: true }).eq('id', notifId);
     n.is_read = true;
     renderNotifications();
   }
   document.getElementById('notifDropdown').classList.remove('open');
   document.removeEventListener('click', closeNotifOnClickOutside);
-  if (n && n.link) {
-    const cleanLink = n.link.replace('#', '');
-    if (['menu','foros','galeria','perfil'].indexOf(cleanLink) !== -1) showSection(cleanLink);
+
+  if (n.type === 'post_like' || n.type === 'post_reply' || n.type === 'comment_reply') {
+    if (n.post_id) {
+      await navigateToPost(n.post_id, n.comment_id || null);
+    } else {
+      showSection('menu');
+      showToast('Esta notificación es antigua, te llevé al menú 🐭', 'info');
+    }
+  } else if (n.type === 'gallery_like' || n.link === '#galeria') {
+    showSection('galeria');
+    if (n.post_id) {
+      setTimeout(function(){ scrollAndHighlight('gallery-' + n.post_id, 'highlight-target'); }, 200);
+    }
+  } else {
+    if (n.link) {
+      const cleanLink = n.link.replace('#', '');
+      if (['menu','foros','galeria','perfil'].indexOf(cleanLink) !== -1) showSection(cleanLink);
+    }
   }
 }
+
+async function navigateToPost(postId, commentId) {
+  let post = posts.find(function(p){ return String(p.id) === String(postId); });
+  if (!post) {
+    await loadPosts();
+    post = posts.find(function(p){ return String(p.id) === String(postId); });
+  }
+  if (!post) { showSection('menu'); return; }
+
+  if (post.forum_id) {
+    const forum = forums.find(function(f){ return String(f.id) === String(post.forum_id); });
+    if (forum) {
+      await openForum(post.forum_id);
+    } else {
+      showSection('foros');
+    }
+  } else {
+    showSection('menu');
+  }
+
+  await loadAllComments();
+  openRepliesBoxes[postId] = true;
+
+  if (post.forum_id) renderForumPosts();
+  else renderPosts();
+
+  setTimeout(function(){
+    const targetId = commentId ? ('comment-' + commentId) : ('post-' + postId);
+    scrollAndHighlight(targetId, 'highlight-target');
+  }, 250);
+}
+
+function scrollAndHighlight(elementId, highlightClass) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  el.classList.add(highlightClass);
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(function(){ el.classList.remove(highlightClass); }, 1800);
+}
+
 async function markAllNotificationsRead(event) {
   if (event) event.stopPropagation();
   const unreadIds = notifications.filter(function(n){ return !n.is_read; }).map(function(n){ return n.id; });
@@ -666,7 +885,8 @@ async function loginWithGoogle() {
   } catch (err) { showError('loginError', err.message); }
 }
 async function logoutUser() {
-  if (!confirm('¿Seguro que quieres cerrar sesión?')) return;
+  const ok = await showConfirm({ title: '🚪 Cerrar sesión', message: '¿Seguro que quieres cerrar sesión?', okText: 'Sí, salir' });
+  if (!ok) return;
   if (realtimeChannel) { supabaseClient.removeChannel(realtimeChannel); realtimeChannel = null; }
   if (notifChannel) { supabaseClient.removeChannel(notifChannel); notifChannel = null; }
   await supabaseClient.auth.signOut();
@@ -702,10 +922,21 @@ async function checkSessionAndProfile() {
   document.getElementById('appHeader').style.display = 'flex';
   document.getElementById('appLayout').style.display = 'flex';
   document.getElementById('headerAvatar').src = profile.avatar_url || '';
+
+  renderFeedSkeletons(3);
+  renderForumSkeletons(3);
+  renderGallerySkeletons(6);
+
   await loadAllData();
   setupRealtime();
   await loadNotifications();
   setupNotifRealtime();
+  initialLoadDone = true;
+
+  const lastSection = localStorage.getItem('ratweb-last-section');
+  if (lastSection && ['menu','foros','galeria'].indexOf(lastSection) !== -1) {
+    showSection(lastSection);
+  }
 }
 
 // ======================== SETUP ========================
@@ -780,6 +1011,30 @@ function setupRealtime() {
     .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, function(){ loadAllComments().then(function(){ renderPosts(); if (currentForumId) renderForumPosts(); if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId); }); })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'forums' }, function(){ loadForums().then(function(){ renderForums(); if (currentForumId) renderForumHeader(); }); })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'gallery' }, function(){ loadGallery().then(renderGallery); })
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles' }, function(payload){
+      if (!payload.new) return;
+      const uid = payload.new.id;
+      const newAvatar = payload.new.avatar_url;
+      const newName = payload.new.display_name;
+      const newHandle = payload.new.username;
+      posts.forEach(function(p){
+        if (String(p.user_id) === String(uid)) {
+          if (newAvatar) p.avatar_url = newAvatar;
+          if (newName) p.author_name = newName;
+          if (newHandle) p.author_handle = newHandle;
+        }
+      });
+      if (profile && String(profile.id) === String(uid)) {
+        if (newAvatar) profile.avatar_url = newAvatar;
+        if (newName) profile.display_name = newName;
+        if (newHandle) profile.username = newHandle;
+        const hdr = document.getElementById('headerAvatar');
+        if (hdr && newAvatar) hdr.src = newAvatar;
+      }
+      renderPosts();
+      if (currentForumId) renderForumPosts();
+      if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId);
+    })
     .subscribe();
 }
 
@@ -790,8 +1045,10 @@ async function createPost(target) {
   const fileInput = document.getElementById(isForum ? 'forumPostMedia' : 'postMedia');
   const text = textInput.value.trim();
   const file = fileInput && fileInput.files ? fileInput.files[0] : null;
-  if (!text && !file) { alert('Escribe algo o adjunta un archivo'); return; }
-  if (isForum && !currentForumId) { alert('Error: no hay foro seleccionado'); return; }
+  if (!text && !file) { showToast('Escribe algo o adjunta un archivo', 'warning'); return; }
+  if (isForum && !currentForumId) { showToast('Error: no hay foro seleccionado', 'error'); return; }
+  const publishBtns = document.querySelectorAll(isForum ? '#forumView .btn-publish' : '#menu .btn-publish');
+  publishBtns.forEach(function(b){ setBtnLoading(b, true, 'Publicando...'); });
   try {
     let mediaUrl = null, mediaType = null;
     if (file) { mediaUrl = await uploadFile(file, 'posts'); mediaType = file.type.startsWith('image/') ? 'image' : 'video'; }
@@ -812,10 +1069,14 @@ async function createPost(target) {
     textInput.value = '';
     if (isForum) clearForumPostPreview(); else clearPostPreview();
     await loadPosts();
-    if (isForum) renderForumPosts();
-    else renderPosts();
+    if (isForum) renderForumPosts(); else renderPosts();
     if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId);
-  } catch (err) { alert('Error al publicar: ' + err.message); }
+    showToast('Publicado', 'success');
+  } catch (err) {
+    showToast('Error al publicar: ' + err.message, 'error');
+  } finally {
+    publishBtns.forEach(function(b){ setBtnLoading(b, false); });
+  }
 }
 
 function renderPosts() {
@@ -839,7 +1100,7 @@ function renderPostCard(post) {
   const isLiked = (post.liked_by || []).indexOf(profile.username) !== -1;
   const comments = allComments[post.id] || [];
   const isRepliesOpen = !!openRepliesBoxes[post.id];
-  return '<div class="post-card">' +
+  return '<div class="post-card" id="post-' + post.id + '">' +
     '<img class="avatar-circle" src="' + escapeHtml(post.avatar_url || '') + '" onclick="openUserProfile(\'' + post.user_id + '\')">' +
     '<div class="post-bubble">' +
       '<div class="post-header">' +
@@ -873,7 +1134,7 @@ function renderPostCard(post) {
 }
 
 function renderReplyCard(postId, c) {
-  return '<div class="reply-item">' +
+  return '<div class="reply-item" id="comment-' + c.id + '">' +
     '<div class="reply-header">' +
       '<div class="reply-user-wrap">' +
         '<span class="reply-author" onclick="openUserProfile(\'' + c.user_id + '\')">' + escapeHtml(c.author_name) + ' (' + escapeHtml(c.author_handle) + ')</span>' +
@@ -926,18 +1187,20 @@ async function toggleLike(postId) {
     if (c) c.textContent = likedBy.length;
   });
   const { error } = await supabaseClient.from('posts').update({ liked_by: likedBy }).eq('id', postId);
-  if (error) { console.error(error); return; }
+  if (error) { console.error(error); showToast('No se pudo actualizar el like', 'error'); return; }
   if (!wasLiked && String(post.user_id) !== String(session.user.id)) {
-    await supabaseClient.from('notifications').insert([{ user_id: post.user_id, type: 'post_like', from_handle: profile.username, message: 'le dio like a tu post 🐾', link: '#menu', is_read: false, created_at: Date.now() }]);
+    await supabaseClient.from('notifications').insert([{ user_id: post.user_id, type: 'post_like', from_handle: profile.username, message: 'le dio like a tu post 🐾', link: '#menu', is_read: false, created_at: Date.now(), post_id: post.id, comment_id: null }]);
   }
 }
 function toggleMenu(postId) { const m = document.getElementById('menu-' + postId); if (m) m.style.display = m.style.display === 'block' ? 'none' : 'block'; }
 async function deletePost(postId) {
-  if (!confirm('¿Borrar esta publicación?')) return;
+  const ok = await showConfirm({ title: '🗑️ Borrar publicación', message: '¿Borrar esta publicación?', okText: 'Sí, borrar' });
+  if (!ok) return;
   const { error } = await supabaseClient.from('posts').delete().eq('id', postId);
-  if (error) { alert('Error: ' + error.message); return; }
+  if (error) { showToast('Error: ' + error.message, 'error'); return; }
   await loadPosts(); await loadAllComments(); renderPosts(); renderForumPosts();
   if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId);
+  showToast('Publicación borrada', 'success');
 }
 function toggleReplies(postId) { openRepliesBoxes[postId] = !openRepliesBoxes[postId]; renderPosts(); renderForumPosts(); if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId); }
 function setReplyTarget(postId, handle) { activeReplyTargets[postId] = handle; renderPosts(); renderForumPosts(); if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId); }
@@ -949,12 +1212,14 @@ async function addReply(postId) {
   if (!input) return;
   const text = input.value.trim();
   const file = (mediaInput && mediaInput.files && mediaInput.files[0]) ? mediaInput.files[0] : null;
-  if (!text && !file) { alert('Escribe algo o adjunta una imagen'); return; }
+  if (!text && !file) { showToast('Escribe algo o adjunta una imagen', 'warning'); return; }
   const replyToHandle = activeReplyTargets[postId] || null;
+  const sendBtn = input.parentElement ? input.parentElement.querySelector('.btn-publish') : null;
+  setBtnLoading(sendBtn, true, '...');
   try {
     let mediaUrl = null;
     if (file) mediaUrl = await uploadFile(file, 'comments');
-    const { error } = await supabaseClient.from('comments').insert([{ post_id: postId, user_id: session.user.id, author_handle: profile.username, author_name: profile.display_name, content: text, media_url: mediaUrl, reply_to_handle: replyToHandle, created_at: Date.now() }]);
+    const { data: insertedComment, error } = await supabaseClient.from('comments').insert([{ post_id: postId, user_id: session.user.id, author_handle: profile.username, author_name: profile.display_name, content: text, media_url: mediaUrl, reply_to_handle: replyToHandle, created_at: Date.now() }]).select().single();
     if (error) throw error;
     delete activeReplyTargets[postId];
     await loadAllComments(); renderPosts(); renderForumPosts();
@@ -962,21 +1227,27 @@ async function addReply(postId) {
     setTimeout(function(){ clearReplyPreview(postId); }, 100);
     const post = posts.find(function(p){ return String(p.id) === String(postId); });
     if (post && String(post.user_id) !== String(session.user.id)) {
-      await supabaseClient.from('notifications').insert([{ user_id: post.user_id, type: 'post_reply', from_handle: profile.username, message: 'comentó tu post: "' + (post.content || '').slice(0, 30) + '"', link: '#menu', is_read: false, created_at: Date.now() }]);
+      await supabaseClient.from('notifications').insert([{ user_id: post.user_id, type: 'post_reply', from_handle: profile.username, message: 'comentó tu post: "' + (post.content || '').slice(0, 30) + '"', link: '#menu', is_read: false, created_at: Date.now(), post_id: post.id, comment_id: insertedComment ? insertedComment.id : null }]);
     }
     if (replyToHandle) {
       const originalComment = (allComments[postId] || []).find(function(c){ return c.author_handle === replyToHandle; });
       if (originalComment && String(originalComment.user_id) !== String(session.user.id) && (!post || String(originalComment.user_id) !== String(post.user_id))) {
-        await supabaseClient.from('notifications').insert([{ user_id: originalComment.user_id, type: 'comment_reply', from_handle: profile.username, message: 'respondió a tu comentario: "' + (text || '').slice(0, 30) + '"', link: '#menu', is_read: false, created_at: Date.now() }]);
+        await supabaseClient.from('notifications').insert([{ user_id: originalComment.user_id, type: 'comment_reply', from_handle: profile.username, message: 'respondió a tu comentario: "' + (text || '').slice(0, 30) + '"', link: '#menu', is_read: false, created_at: Date.now(), post_id: post.id, comment_id: insertedComment ? insertedComment.id : originalComment.id }]);
       }
     }
-  } catch (err) { alert('Error: ' + err.message); }
+  } catch (err) {
+    showToast('Error: ' + err.message, 'error');
+  } finally {
+    setBtnLoading(sendBtn, false);
+  }
 }
 async function deleteComment(commentId) {
-  if (!confirm('¿Borrar comentario?')) return;
+  const ok = await showConfirm({ title: '🗑️ Borrar comentario', message: '¿Borrar comentario?', okText: 'Sí, borrar' });
+  if (!ok) return;
   const { error } = await supabaseClient.from('comments').delete().eq('id', commentId);
-  if (error) { alert('Error: ' + error.message); return; }
+  if (error) { showToast('Error: ' + error.message, 'error'); return; }
   await loadAllComments(); renderPosts(); renderForumPosts(); if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId);
+  showToast('Comentario borrado', 'success');
 }
 
 // ======================== FOROS ========================
@@ -990,20 +1261,29 @@ function updateForumCounter() {
   if (createBtn) createBtn.disabled = limitReached;
 }
 async function createForum() {
-  if (getMyForumsCount() >= MAX_FORUMS_PER_USER) { alert('Máximo ' + MAX_FORUMS_PER_USER + ' foros'); return; }
+  if (getMyForumsCount() >= MAX_FORUMS_PER_USER) { showToast('Máximo ' + MAX_FORUMS_PER_USER + ' foros', 'warning'); return; }
   const title = document.getElementById('forumTitle').value.trim();
   const category = document.getElementById('forumCategory').value.trim();
   const tagsRaw = document.getElementById('forumTags').value.trim();
   const desc = document.getElementById('forumDesc').value.trim();
-  if (!title) { alert('Pon un título'); return; }
-  const tags = tagsRaw ? tagsRaw.split(',').map(function(t){ return t.trim(); }).filter(Boolean) : [];
-  const { error } = await supabaseClient.from('forums').insert([{ creator_id: session.user.id, creator_handle: profile.username, title: title, category: category || 'GENERAL', tags: tags, description: desc, members: [profile.username], created_at: Date.now() }]);
-  if (error) { alert('Error: ' + error.message); return; }
-  document.getElementById('forumTitle').value = '';
-  document.getElementById('forumCategory').value = '';
-  document.getElementById('forumTags').value = '';
-  document.getElementById('forumDesc').value = '';
-  await loadForums(); renderForums();
+  if (!title) { showToast('Pon un título', 'warning'); return; }
+  const btn = document.getElementById('createForumBtn');
+  setBtnLoading(btn, true, 'Creando...');
+  try {
+    const tags = tagsRaw ? tagsRaw.split(',').map(function(t){ return t.trim(); }).filter(Boolean) : [];
+    const { error } = await supabaseClient.from('forums').insert([{ creator_id: session.user.id, creator_handle: profile.username, title: title, category: category || 'GENERAL', tags: tags, description: desc, members: [profile.username], created_at: Date.now() }]);
+    if (error) throw error;
+    document.getElementById('forumTitle').value = '';
+    document.getElementById('forumCategory').value = '';
+    document.getElementById('forumTags').value = '';
+    document.getElementById('forumDesc').value = '';
+    await loadForums(); renderForums();
+    showToast('Foro creado 🧀', 'success');
+  } catch (err) {
+    showToast('Error: ' + err.message, 'error');
+  } finally {
+    setBtnLoading(btn, false);
+  }
 }
 function renderForums(filteredList) {
   const container = document.getElementById('forumsList');
@@ -1020,13 +1300,13 @@ function renderForums(filteredList) {
 
 async function toggleJoinForum(forumId) {
   const forum = forums.find(function(f){ return String(f.id) === String(forumId); });
-  if (!forum) { alert('Foro no encontrado'); return; }
+  if (!forum) { showToast('Foro no encontrado', 'error'); return; }
   const members = forum.members || [];
   const idx = members.indexOf(profile.username);
   if (idx === -1) members.push(profile.username);
   else members.splice(idx, 1);
   const { error } = await supabaseClient.from('forums').update({ members: members }).eq('id', forumId);
-  if (error) { alert('Error al unirse: ' + error.message); return; }
+  if (error) { showToast('Error al unirse: ' + error.message, 'error'); return; }
   await loadForums();
   if (String(currentForumId) === String(forumId)) {
     renderForumHeader();
@@ -1037,21 +1317,23 @@ async function toggleJoinForum(forumId) {
 }
 
 async function deleteForum(forumId) {
-  if (!confirm('¿Borrar este foro y todos sus posts?')) return;
+  const ok = await showConfirm({ title: '🗑️ Borrar foro', message: '¿Borrar este foro y todos sus posts?', okText: 'Sí, borrar' });
+  if (!ok) return;
   await supabaseClient.from('posts').delete().eq('forum_id', forumId);
   const { error } = await supabaseClient.from('forums').delete().eq('id', forumId);
-  if (error) { alert('Error: ' + error.message); return; }
+  if (error) { showToast('Error: ' + error.message, 'error'); return; }
   if (String(currentForumId) === String(forumId)) {
     currentForumId = null;
     showSection('foros');
   }
   await loadForums(); await loadPosts(); renderForums();
+  showToast('Foro borrado', 'success');
 }
 
 async function openForum(forumId) {
   currentForumId = forumId;
   const forum = forums.find(function(f){ return String(f.id) === String(forumId); });
-  if (!forum) { alert('Foro no encontrado'); return; }
+  if (!forum) { showToast('Foro no encontrado', 'error'); return; }
   renderForumHeader();
   showSection('forumView');
   renderForumPosts();
@@ -1082,8 +1364,8 @@ function renderForumHeader() {
 // ======================== EDITAR FORO ========================
 function openEditForum(forumId) {
   const forum = forums.find(function(f){ return String(f.id) === String(forumId); });
-  if (!forum) { alert('Foro no encontrado'); return; }
-  if (String(forum.creator_id) !== String(session.user.id)) { alert('Solo el creador puede editar el foro'); return; }
+  if (!forum) { showToast('Foro no encontrado', 'error'); return; }
+  if (String(forum.creator_id) !== String(session.user.id)) { showToast('Solo el creador puede editar el foro', 'warning'); return; }
   editingForumId = forumId;
   document.getElementById('editForumTitle').value = forum.title || '';
   document.getElementById('editForumCategory').value = forum.category || '';
@@ -1114,10 +1396,9 @@ async function saveEditForum() {
     if (error) throw error;
     await loadForums();
     renderForums();
-    if (String(currentForumId) === String(editingForumId)) {
-      renderForumHeader();
-    }
+    if (String(currentForumId) === String(editingForumId)) renderForumHeader();
     closeEditForum();
+    showToast('Foro actualizado ✅', 'success');
   } catch (err) {
     errEl.textContent = '⚠️ ' + err.message;
     errEl.classList.add('show');
@@ -1134,7 +1415,9 @@ async function uploadToGallery() {
   const fileInput = document.getElementById('galleryFile');
   const visibility = document.querySelector('input[name="galleryVisibility"]:checked').value;
   const file = fileInput && fileInput.files ? fileInput.files[0] : null;
-  if (!file) { alert('Elige un archivo'); return; }
+  if (!file) { showToast('Elige un archivo', 'warning'); return; }
+  const btn = document.querySelector('#galeria .btn-publish');
+  setBtnLoading(btn, true, 'Subiendo...');
   try {
     const url = await uploadFile(file, 'gallery');
     const { error } = await supabaseClient.from('gallery').insert([{ user_id: session.user.id, uploader_handle: profile.username, title: title || 'Sin título', category: category, image_url: url, visibility: visibility, liked_by: [], created_at: Date.now() }]);
@@ -1142,7 +1425,12 @@ async function uploadToGallery() {
     document.getElementById('galleryTitle').value = '';
     clearGalleryPreview();
     await loadGallery(); renderGallery();
-  } catch (err) { alert('Error: ' + err.message); }
+    showToast('Imagen subida 🖼️', 'success');
+  } catch (err) {
+    showToast('Error: ' + err.message, 'error');
+  } finally {
+    setBtnLoading(btn, false);
+  }
 }
 function renderGallery() {
   const container = document.getElementById('galleryContainer');
@@ -1153,7 +1441,7 @@ function renderGallery() {
     const isMine = String(item.user_id) === String(session.user.id);
     const isLiked = (item.liked_by || []).indexOf(profile.username) !== -1;
     const isPrivate = item.visibility === 'private';
-    return '<div class="polaroid-card">' + (isMine ? '<button class="polaroid-delete-btn" onclick="deleteGalleryItem(\'' + item.id + '\', event)">🗑️</button>' : '') + '<img class="polaroid-img" src="' + item.image_url + '" onclick="openModal(\'' + item.image_url + '\', \'image\')"><div class="polaroid-caption">' + escapeHtml(item.title) + '</div><span class="polaroid-tag">' + escapeHtml(item.category) + '</span><span class="polaroid-tag" style="background:' + (isPrivate ? 'var(--bg-nav)' : 'var(--bg-forum)') + ';">' + (isPrivate ? '🔒' : '🌍') + '</span><span class="polaroid-like-btn ' + (isLiked ? 'liked' : '') + '" onclick="toggleGalleryLike(\'' + item.id + '\', event)">🐾 ' + (item.liked_by || []).length + '</span></div>';
+    return '<div class="polaroid-card" id="gallery-' + item.id + '">' + (isMine ? '<button class="polaroid-delete-btn" onclick="deleteGalleryItem(\'' + item.id + '\', event)">🗑️</button>' : '') + '<img class="polaroid-img" src="' + item.image_url + '" onclick="openModal(\'' + item.image_url + '\', \'image\')"><div class="polaroid-caption">' + escapeHtml(item.title) + '</div><span class="polaroid-tag">' + escapeHtml(item.category) + '</span><span class="polaroid-tag" style="background:' + (isPrivate ? 'var(--bg-nav)' : 'var(--bg-forum)') + ';">' + (isPrivate ? '🔒' : '🌍') + '</span><span class="polaroid-like-btn ' + (isLiked ? 'liked' : '') + '" onclick="toggleGalleryLike(\'' + item.id + '\', event)">🐾 ' + (item.liked_by || []).length + '</span></div>';
   }).join('');
 }
 async function toggleGalleryLike(id, event) {
@@ -1168,10 +1456,12 @@ async function toggleGalleryLike(id, event) {
 }
 async function deleteGalleryItem(id, event) {
   event.stopPropagation();
-  if (!confirm('¿Borrar esta imagen?')) return;
+  const ok = await showConfirm({ title: '🗑️ Borrar imagen', message: '¿Borrar esta imagen?', okText: 'Sí, borrar' });
+  if (!ok) return;
   const { error } = await supabaseClient.from('gallery').delete().eq('id', id);
-  if (error) { alert('Error: ' + error.message); return; }
+  if (error) { showToast('Error: ' + error.message, 'error'); return; }
   await loadGallery(); renderGallery();
+  showToast('Imagen borrada', 'success');
 }
 
 // ======================== PERFIL ========================
@@ -1227,7 +1517,7 @@ async function renderProfile(userId) {
   document.getElementById('logoutBtn').classList.toggle('hidden', !isOwn);
   document.getElementById('deleteAccountBtn').classList.toggle('hidden', !isOwn);
   document.getElementById('profileBackBtn').classList.toggle('hidden', isOwn);
-  
+
   if (isOwn) {
     document.getElementById('editNamePencil').classList.remove('hidden');
     document.getElementById('editUsernamePencil').classList.remove('hidden');
@@ -1241,7 +1531,7 @@ async function renderProfile(userId) {
     document.getElementById('nameCooldownNote').textContent = '';
     document.getElementById('usernameCooldownNote').textContent = '';
   }
-  
+
   if (isOwn) document.getElementById('headerAvatar').src = profileData.avatar_url || '';
 
   const userPosts = posts.filter(function(p){ return String(p.user_id) === String(targetId); });
@@ -1268,7 +1558,6 @@ function getDaysRemaining(lastChangeTs, cooldownDays) {
   const remaining = (cooldownDays * DAY_MS) - elapsed;
   return Math.ceil(remaining / DAY_MS);
 }
-
 function updateNameCooldownUI() {
   const pencil = document.getElementById('editNamePencil');
   const note = document.getElementById('nameCooldownNote');
@@ -1284,7 +1573,6 @@ function updateNameCooldownUI() {
     note.textContent = '';
   }
 }
-
 function updateUsernameCooldownUI() {
   const pencil = document.getElementById('editUsernamePencil');
   const note = document.getElementById('usernameCooldownNote');
@@ -1300,7 +1588,6 @@ function updateUsernameCooldownUI() {
     note.textContent = '';
   }
 }
-
 function startEditName() {
   if (!profile) return;
   const daysLeft = getDaysRemaining(profile.last_name_change, NAME_COOLDOWN_DAYS);
@@ -1308,24 +1595,23 @@ function startEditName() {
   document.getElementById('editNameInput').value = profile.display_name;
   document.getElementById('editNameBox').classList.remove('hidden');
 }
-
-function cancelEditName() {
-  document.getElementById('editNameBox').classList.add('hidden');
-}
-
+function cancelEditName() { document.getElementById('editNameBox').classList.add('hidden'); }
 async function saveName() {
   const newName = document.getElementById('editNameInput').value.trim();
-  if (!newName) { alert('El nombre no puede estar vacío'); return; }
+  if (!newName) { showToast('El nombre no puede estar vacío', 'warning'); return; }
   if (newName === profile.display_name) { cancelEditName(); return; }
   const { error } = await supabaseClient.from('profiles').update({ display_name: newName, last_name_change: Date.now() }).eq('id', session.user.id);
-  if (error) { alert('Error: ' + error.message); return; }
+  if (error) { showToast('Error: ' + error.message, 'error'); return; }
   profile.display_name = newName;
   profile.last_name_change = Date.now();
+  await supabaseClient.from('posts').update({ author_name: newName }).eq('user_id', session.user.id);
+  await supabaseClient.from('comments').update({ author_name: newName }).eq('user_id', session.user.id);
+  await supabaseClient.from('forums').update({ creator_handle: profile.username }).eq('creator_id', session.user.id);
   cancelEditName();
+  await loadAllData();
   renderProfile();
-  alert('✅ Nombre actualizado');
+  showToast('Nombre actualizado', 'success');
 }
-
 function startEditUsername() {
   if (!profile) return;
   const daysLeft = getDaysRemaining(profile.last_username_change, USERNAME_COOLDOWN_DAYS);
@@ -1333,56 +1619,57 @@ function startEditUsername() {
   document.getElementById('editUsernameInput').value = profile.username.replace('@', '');
   document.getElementById('editUsernameBox').classList.remove('hidden');
 }
-
-function cancelEditUsername() {
-  document.getElementById('editUsernameBox').classList.add('hidden');
-}
-
+function cancelEditUsername() { document.getElementById('editUsernameBox').classList.add('hidden'); }
 async function saveUsername() {
   let newUsername = document.getElementById('editUsernameInput').value.trim();
-  if (!newUsername) { alert('El usuario no puede estar vacío'); return; }
+  if (!newUsername) { showToast('El usuario no puede estar vacío', 'warning'); return; }
   if (!newUsername.startsWith('@')) newUsername = '@' + newUsername;
   newUsername = newUsername.toLowerCase().replace(/\s+/g, '_');
-  if (newUsername.length < 3) { alert('El username debe tener al menos 3 caracteres'); return; }
+  if (newUsername.length < 3) { showToast('El username debe tener al menos 3 caracteres', 'warning'); return; }
   if (newUsername === profile.username) { cancelEditUsername(); return; }
-  
   const oldUsername = profile.username;
-  
   const { data: existing } = await supabaseClient.from('usernames').select('username').eq('username', newUsername).maybeSingle();
-  if (existing) { alert('El username ' + newUsername + ' ya está ocupado'); return; }
-  
+  if (existing) { showToast('El username ' + newUsername + ' ya está ocupado', 'warning'); return; }
   try {
     await supabaseClient.from('usernames').delete().eq('username', oldUsername);
     await supabaseClient.from('usernames').insert([{ username: newUsername, user_id: session.user.id }]);
     const { error } = await supabaseClient.from('profiles').update({ username: newUsername, last_username_change: Date.now() }).eq('id', session.user.id);
     if (error) throw error;
-    
     await supabaseClient.from('posts').update({ author_handle: newUsername }).eq('user_id', session.user.id);
     await supabaseClient.from('comments').update({ author_handle: newUsername }).eq('user_id', session.user.id);
     await supabaseClient.from('forums').update({ creator_handle: newUsername }).eq('creator_id', session.user.id);
     await supabaseClient.from('gallery').update({ uploader_handle: newUsername }).eq('user_id', session.user.id);
-    
     profile.username = newUsername;
     profile.last_username_change = Date.now();
     cancelEditUsername();
     await loadAllData();
     renderProfile();
-    alert('✅ Username actualizado a ' + newUsername);
+    showToast('Username actualizado a ' + newUsername, 'success');
   } catch (err) {
-    alert('Error al cambiar username: ' + err.message);
+    showToast('Error al cambiar username: ' + err.message, 'error');
   }
 }
 
 // ======================== FIN PERFIL EDICIÓN ========================
-
 async function changeProfileAvatar(event) {
   const file = event.target.files[0]; if (!file) return;
   try {
     const url = await uploadFile(file, 'avatars');
     const { error } = await supabaseClient.from('profiles').update({ avatar_url: url }).eq('id', session.user.id);
     if (error) throw error;
-    profile.avatar_url = url; renderProfile(); alert('✅ Foto actualizada');
-  } catch (err) { alert('Error: ' + err.message); }
+
+    // 🔄 Actualizar el avatar en los posts existentes
+    await supabaseClient.from('posts').update({ avatar_url: url }).eq('user_id', session.user.id);
+
+    profile.avatar_url = url;
+    document.getElementById('headerAvatar').src = url;
+    await loadPosts();
+    await loadAllComments();
+    renderPosts();
+    if (currentForumId) renderForumPosts();
+    renderProfile();
+    showToast('Foto actualizada', 'success');
+  } catch (err) { showToast('Error: ' + err.message, 'error'); }
   event.target.value = '';
 }
 async function changeBanner(event) {
@@ -1391,8 +1678,8 @@ async function changeBanner(event) {
     const url = await uploadFile(file, 'banners');
     const { error } = await supabaseClient.from('profiles').update({ banner_url: url }).eq('id', session.user.id);
     if (error) throw error;
-    profile.banner_url = url; renderProfile(); alert('✅ Banner actualizado');
-  } catch (err) { alert('Error: ' + err.message); }
+    profile.banner_url = url; renderProfile(); showToast('Banner actualizado', 'success');
+  } catch (err) { showToast('Error: ' + err.message, 'error'); }
   event.target.value = '';
 }
 async function saveBio() {
@@ -1403,20 +1690,45 @@ async function saveBio() {
   profile.bio = bio;
 }
 async function deleteAccount() {
-  if (!confirm('⚠️ ¿Eliminar tu cuenta y TODOS tus datos?')) return;
-  if (!confirm('⚠️⚠️ ¿Estás 100% seguro?')) return;
+  const ok1 = await showConfirm({ title: '⚠️ Eliminar cuenta', message: '¿Eliminar tu cuenta y TODOS tus datos?', okText: 'Sí, continuar' });
+  if (!ok1) return;
+  const ok2 = await showConfirm({ title: '⚠️⚠️ Última confirmación', message: '¿Estás 100% seguro? Esta acción no se puede deshacer.', okText: 'Sí, eliminar todo' });
+  if (!ok2) return;
   try {
-    await supabaseClient.from('posts').delete().eq('user_id', session.user.id);
-    await supabaseClient.from('comments').delete().eq('user_id', session.user.id);
-    await supabaseClient.from('forums').delete().eq('creator_id', session.user.id);
-    await supabaseClient.from('gallery').delete().eq('user_id', session.user.id);
-    await supabaseClient.from('notifications').delete().eq('user_id', session.user.id);
-    await supabaseClient.from('usernames').delete().eq('user_id', session.user.id);
-    await supabaseClient.from('profiles').delete().eq('id', session.user.id);
+    const myUid = session.user.id;
+    const myHandle = profile.username;
+
+    // Quitar mis likes de posts ajenos
+    const { data: likedPosts } = await supabaseClient.from('posts').select('id, liked_by').contains('liked_by', [myHandle]);
+    for (const p of (likedPosts || [])) {
+      const newLiked = (p.liked_by || []).filter(function(h){ return h !== myHandle; });
+      await supabaseClient.from('posts').update({ liked_by: newLiked }).eq('id', p.id);
+    }
+    // Quitar mis likes de galería ajena
+    const { data: likedGallery } = await supabaseClient.from('gallery').select('id, liked_by').contains('liked_by', [myHandle]);
+    for (const g of (likedGallery || [])) {
+      const newLiked = (g.liked_by || []).filter(function(h){ return h !== myHandle; });
+      await supabaseClient.from('gallery').update({ liked_by: newLiked }).eq('id', g.id);
+    }
+    // Quitarme de miembros de foros
+    const { data: joinedForums } = await supabaseClient.from('forums').select('id, members').contains('members', [myHandle]);
+    for (const f of (joinedForums || [])) {
+      const newMembers = (f.members || []).filter(function(h){ return h !== myHandle; });
+      await supabaseClient.from('forums').update({ members: newMembers }).eq('id', f.id);
+    }
+
+    // Borrar mis datos
+    await supabaseClient.from('posts').delete().eq('user_id', myUid);
+    await supabaseClient.from('comments').delete().eq('user_id', myUid);
+    await supabaseClient.from('forums').delete().eq('creator_id', myUid);
+    await supabaseClient.from('gallery').delete().eq('user_id', myUid);
+    await supabaseClient.from('notifications').delete().eq('user_id', myUid);
+    await supabaseClient.from('usernames').delete().eq('user_id', myUid);
+    await supabaseClient.from('profiles').delete().eq('id', myUid);
     await supabaseClient.auth.signOut();
-    alert('✅ Cuenta eliminada');
-    window.location.reload();
-  } catch (err) { alert('Error: ' + err.message); }
+    showToast('Cuenta eliminada', 'success');
+    setTimeout(function(){ window.location.reload(); }, 800);
+  } catch (err) { showToast('Error: ' + err.message, 'error'); }
 }
 
 // ======================== NAVEGACIÓN ========================
@@ -1431,21 +1743,109 @@ function showSection(id) {
   if (id === 'menu') renderPosts();
   if (id === 'foros') renderForums();
   if (id === 'galeria') renderGallery();
-}
-function handleSearch() {
-  const q = document.getElementById('searchInput').value.toLowerCase().trim();
-  if (!q) { renderPosts(); renderForums(); return; }
-  const isForos = document.getElementById('foros').classList.contains('active');
-  if (isForos) {
-    const filtered = forums.filter(function(f){ return f.title.toLowerCase().indexOf(q) !== -1 || f.category.toLowerCase().indexOf(q) !== -1 || (f.tags || []).some(function(t){ return t.toLowerCase().indexOf(q) !== -1; }); });
-    renderForums(filtered);
-  } else {
-    const filtered = posts.filter(function(p){ return (p.content || '').toLowerCase().indexOf(q) !== -1 || (p.author_name || '').toLowerCase().indexOf(q) !== -1 || (p.author_handle || '').toLowerCase().indexOf(q) !== -1; });
-    const listEl = document.getElementById('feedList');
-    if (filtered.length === 0) { listEl.innerHTML = '<p style="font-size:11px; text-align:center; color:var(--text-muted); padding:12px;">Sin resultados.</p>'; return; }
-    const backup = posts; posts = filtered; renderPosts(); posts = backup;
+  closeSearchDropdown();
+  if (initialLoadDone && ['menu','foros','galeria','perfil'].indexOf(id) !== -1) {
+    localStorage.setItem('ratweb-last-section', id);
   }
 }
+
+// ======================== BÚSQUEDA GLOBAL ========================
+function openSearchDropdown() {
+  if (!session) return;
+  document.getElementById('searchDropdown').classList.add('open');
+  performGlobalSearch();
+}
+function closeSearchDropdown() {
+  const dd = document.getElementById('searchDropdown');
+  if (dd) dd.classList.remove('open');
+}
+function setSearchTab(tab) {
+  searchTab = tab;
+  document.querySelectorAll('.search-tab').forEach(function(b){ b.classList.toggle('active', b.dataset.tab === tab); });
+  performGlobalSearch();
+}
+function handleSearch() {
+  if (!session) return;
+  const q = document.getElementById('searchInput').value.trim();
+  if (!q) { performGlobalSearch(); return; }
+  document.getElementById('searchDropdown').classList.add('open');
+  performGlobalSearch();
+}
+let searchDebounce = null;
+function performGlobalSearch() {
+  clearTimeout(searchDebounce);
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  searchDebounce = setTimeout(function(){ executeGlobalSearch(q); }, 180);
+}
+async function executeGlobalSearch(q) {
+  const listEl = document.getElementById('searchResultsList');
+  if (!listEl) return;
+  if (!q) {
+    listEl.innerHTML = '<div class="search-empty">🔍 Escribe para buscar usuarios, posts, foros o galería...</div>';
+    return;
+  }
+  listEl.innerHTML = '<div class="search-empty">Buscando...</div>';
+  const matchUsers = [];
+  const matchPosts = posts.filter(function(p){ return (p.content || '').toLowerCase().indexOf(q) !== -1 || (p.author_name || '').toLowerCase().indexOf(q) !== -1 || (p.author_handle || '').toLowerCase().indexOf(q) !== -1; }).slice(0, 8);
+  const matchForums = forums.filter(function(f){ return (f.title || '').toLowerCase().indexOf(q) !== -1 || (f.category || '').toLowerCase().indexOf(q) !== -1 || (f.tags || []).some(function(t){ return t.toLowerCase().indexOf(q) !== -1; }); }).slice(0, 8);
+  const matchGallery = gallery.filter(function(g){ return g.visibility !== 'private' && ((g.title || '').toLowerCase().indexOf(q) !== -1 || (g.category || '').toLowerCase().indexOf(q) !== -1); }).slice(0, 8);
+  try {
+    const { data: usersData, error: usersError } = await supabaseClient.from('profiles').select('id, username, display_name, avatar_url, bio').or('display_name.ilike.%' + q + '%,username.ilike.%' + q + '%').eq('is_setup_complete', true).limit(8);
+    if (!usersError && usersData) matchUsers.push(...usersData);
+  } catch (e) { console.error(e); }
+  renderSearchResults(matchUsers, matchPosts, matchForums, matchGallery, q);
+}
+function renderSearchResults(users, posts, forums, gallery, q) {
+  const listEl = document.getElementById('searchResultsList');
+  if (!listEl) return;
+  let html = '';
+  const showAll = searchTab === 'all';
+  const showUsers = searchTab === 'users' || showAll;
+  const showPosts = searchTab === 'posts' || showAll;
+  const showForums = searchTab === 'forums' || showAll;
+  const showGallery = searchTab === 'gallery' || showAll;
+
+  if (showUsers && users.length > 0) {
+    html += '<div class="search-group-title">👤 Usuarios</div>';
+    html += users.map(function(u){
+      return '<div class="search-result-item" onclick="closeSearchDropdown(); openUserProfile(\'' + u.id + '\')">' +
+        '<img class="search-result-avatar" src="' + escapeHtml(u.avatar_url || '') + '">' +
+        '<div class="search-result-info"><div class="search-result-title">' + escapeHtml(u.display_name || '') + '</div><div class="search-result-sub">' + escapeHtml(u.username || '') + (u.bio ? ' · ' + escapeHtml(u.bio.slice(0, 40)) : '') + '</div></div>' +
+      '</div>';
+    }).join('');
+  }
+  if (showPosts && posts.length > 0) {
+    html += '<div class="search-group-title">📝 Posts</div>';
+    html += posts.map(function(p){
+      const preview = (p.content || '').slice(0, 50);
+      return '<div class="search-result-item" onclick="closeSearchDropdown(); navigateToPost(\'' + p.id + '\')">' +
+        (p.media_url && p.media_type === 'image' ? '<img class="search-result-thumb" src="' + p.media_url + '">' : '<div class="search-result-icon">📝</div>') +
+        '<div class="search-result-info"><div class="search-result-title">' + escapeHtml(preview) + '</div><div class="search-result-sub">' + escapeHtml(p.author_name) + ' (' + escapeHtml(p.author_handle) + ')</div></div>' +
+      '</div>';
+    }).join('');
+  }
+  if (showForums && forums.length > 0) {
+    html += '<div class="search-group-title">🧀 Foros</div>';
+    html += forums.map(function(f){
+      return '<div class="search-result-item" onclick="closeSearchDropdown(); openForum(\'' + f.id + '\')">' +
+        '<div class="search-result-icon">🧀</div>' +
+        '<div class="search-result-info"><div class="search-result-title">' + escapeHtml(f.title) + '</div><div class="search-result-sub">' + escapeHtml(f.category) + ' · ' + (f.members || []).length + ' miembros</div></div>' +
+      '</div>';
+    }).join('');
+  }
+  if (showGallery && gallery.length > 0) {
+    html += '<div class="search-group-title">🖼️ Galería</div>';
+    html += gallery.map(function(g){
+      return '<div class="search-result-item" onclick="closeSearchDropdown(); openModal(\'' + g.image_url + '\', \'image\')">' +
+        '<img class="search-result-thumb" src="' + g.image_url + '">' +
+        '<div class="search-result-info"><div class="search-result-title">' + escapeHtml(g.title) + '</div><div class="search-result-sub">' + escapeHtml(g.category) + '</div></div>' +
+      '</div>';
+    }).join('');
+  }
+  if (!html) html = '<div class="search-empty">Sin resultados para "' + escapeHtml(q) + '" 🐭</div>';
+  listEl.innerHTML = html;
+}
+
 function openModal(src, type) {
   const modal = document.getElementById('imageModal');
   const content = document.getElementById('modalContent');
@@ -1454,6 +1854,14 @@ function openModal(src, type) {
   modal.style.display = 'flex';
 }
 function closeModal() { document.getElementById('imageModal').style.display = 'none'; }
+
+document.addEventListener('click', function(e){
+  const dd = document.getElementById('searchDropdown');
+  const input = document.getElementById('searchInput');
+  if (dd && dd.classList.contains('open') && !dd.contains(e.target) && e.target !== input) {
+    closeSearchDropdown();
+  }
+});
 
 // ======================== INIT ========================
 window.addEventListener('load', async function(){
