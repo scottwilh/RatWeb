@@ -227,26 +227,11 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .highlight-target .reply-item { animation: targetFlash 1.6s ease; }
 .highlight-target { scroll-margin-top: 12px; }
 
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes shimmer {
-  0% { background-position: -400px 0; }
-  100% { background-position: 400px 0; }
-}
-@keyframes toastIn {
-  from { opacity: 0; transform: translateX(30px) scale(0.95); }
-  to { opacity: 1; transform: translateX(0) scale(1); }
-}
-@keyframes toastOut {
-  from { opacity: 1; transform: translateX(0) scale(1); }
-  to { opacity: 0; transform: translateX(30px) scale(0.9); }
-}
-@keyframes popIn {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
-}
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+@keyframes toastIn { from { opacity: 0; transform: translateX(30px) scale(0.95); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes toastOut { from { opacity: 1; transform: translateX(0) scale(1); } to { opacity: 0; transform: translateX(30px) scale(0.9); } }
+@keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
 
 .skeleton-card { background-color: var(--bg-card); border: 2px solid var(--border-soft); border-radius: 14px; padding: 10px; display: flex; gap: 8px; align-items: flex-start; }
 .skeleton-circle { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(90deg, var(--border-soft) 0px, var(--bg-nav) 40px, var(--border-soft) 80px); background-size: 400px 100%; animation: shimmer 1.4s infinite linear; }
@@ -543,6 +528,7 @@ let profile = null;
 let posts = [];
 let forums = [];
 let gallery = [];
+let profilesCache = {}; // 🆕 user_id -> { avatar_url, display_name, username }
 let currentForumId = null;
 let editingForumId = null;
 let openRepliesBoxes = {};
@@ -661,6 +647,23 @@ function setBtnLoading(btn, loading, loadingText) {
     btn.disabled = false;
     if (btn._origText) btn.textContent = btn._origText;
   }
+}
+
+// 🆕 Devuelve los datos ACTUALES del autor (del caché de profiles si existe)
+function getAuthorInfo(post) {
+  const cached = profilesCache[post.user_id];
+  if (cached) {
+    return {
+      avatar_url: cached.avatar_url || post.avatar_url || '',
+      display_name: cached.display_name || post.author_name || '',
+      username: cached.username || post.author_handle || ''
+    };
+  }
+  return {
+    avatar_url: post.avatar_url || '',
+    display_name: post.author_name || '',
+    username: post.author_handle || ''
+  };
 }
 
 // ======================== SKELETONS ========================
@@ -917,6 +920,7 @@ async function checkSessionAndProfile() {
     return;
   }
   profile = profileData;
+  profilesCache[profile.id] = { avatar_url: profile.avatar_url, display_name: profile.display_name, username: profile.username };
   document.getElementById('loginOverlay').style.display = 'none';
   document.getElementById('setupOverlay').classList.remove('show');
   document.getElementById('appHeader').style.display = 'flex';
@@ -977,10 +981,25 @@ async function submitSetup() {
 
 // ======================== DATOS ========================
 async function loadAllData() {
+  await loadProfilesCache();
   await Promise.all([loadPosts(), loadForums(), loadGallery()]);
   await loadAllComments();
   renderPosts(); renderForums(); renderGallery();
 }
+
+// 🆕 Carga TODOS los perfiles en el caché para tener fotos/nombres actuales
+async function loadProfilesCache() {
+  const { data, error } = await supabaseClient.from('profiles').select('id, avatar_url, display_name, username');
+  if (error) { console.error(error); return; }
+  profilesCache = {};
+  (data || []).forEach(function(p){
+    profilesCache[p.id] = { avatar_url: p.avatar_url, display_name: p.display_name, username: p.username };
+  });
+  if (profile) {
+    profilesCache[profile.id] = { avatar_url: profile.avatar_url, display_name: profile.display_name, username: profile.username };
+  }
+}
+
 async function loadPosts() {
   const { data, error } = await supabaseClient.from('posts').select('*').order('created_at', { ascending: false });
   if (error) { console.error(error); return; }
@@ -1011,25 +1030,21 @@ function setupRealtime() {
     .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, function(){ loadAllComments().then(function(){ renderPosts(); if (currentForumId) renderForumPosts(); if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId); }); })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'forums' }, function(){ loadForums().then(function(){ renderForums(); if (currentForumId) renderForumHeader(); }); })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'gallery' }, function(){ loadGallery().then(renderGallery); })
+    // 🆕 Realtime profiles: actualiza caché y repinta todo
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles' }, function(payload){
       if (!payload.new) return;
-      const uid = payload.new.id;
-      const newAvatar = payload.new.avatar_url;
-      const newName = payload.new.display_name;
-      const newHandle = payload.new.username;
-      posts.forEach(function(p){
-        if (String(p.user_id) === String(uid)) {
-          if (newAvatar) p.avatar_url = newAvatar;
-          if (newName) p.author_name = newName;
-          if (newHandle) p.author_handle = newHandle;
-        }
-      });
-      if (profile && String(profile.id) === String(uid)) {
-        if (newAvatar) profile.avatar_url = newAvatar;
-        if (newName) profile.display_name = newName;
-        if (newHandle) profile.username = newHandle;
+      const u = payload.new;
+      profilesCache[u.id] = {
+        avatar_url: u.avatar_url || (profilesCache[u.id] ? profilesCache[u.id].avatar_url : ''),
+        display_name: u.display_name || (profilesCache[u.id] ? profilesCache[u.id].display_name : ''),
+        username: u.username || (profilesCache[u.id] ? profilesCache[u.id].username : '')
+      };
+      if (profile && String(profile.id) === String(u.id)) {
+        profile.avatar_url = profilesCache[u.id].avatar_url;
+        profile.display_name = profilesCache[u.id].display_name;
+        profile.username = profilesCache[u.id].username;
         const hdr = document.getElementById('headerAvatar');
-        if (hdr && newAvatar) hdr.src = newAvatar;
+        if (hdr) hdr.src = profile.avatar_url || '';
       }
       renderPosts();
       if (currentForumId) renderForumPosts();
@@ -1100,12 +1115,13 @@ function renderPostCard(post) {
   const isLiked = (post.liked_by || []).indexOf(profile.username) !== -1;
   const comments = allComments[post.id] || [];
   const isRepliesOpen = !!openRepliesBoxes[post.id];
+  const author = getAuthorInfo(post); // 🆕 usa el caché actualizado
   return '<div class="post-card" id="post-' + post.id + '">' +
-    '<img class="avatar-circle" src="' + escapeHtml(post.avatar_url || '') + '" onclick="openUserProfile(\'' + post.user_id + '\')">' +
+    '<img class="avatar-circle" src="' + escapeHtml(author.avatar_url || '') + '" onclick="openUserProfile(\'' + post.user_id + '\')">' +
     '<div class="post-bubble">' +
       '<div class="post-header">' +
         '<div class="post-author-wrap">' +
-          '<span class="post-author" onclick="openUserProfile(\'' + post.user_id + '\')">' + escapeHtml(post.author_name) + ' (' + escapeHtml(post.author_handle) + ')</span>' +
+          '<span class="post-author" onclick="openUserProfile(\'' + post.user_id + '\')">' + escapeHtml(author.display_name) + ' (' + escapeHtml(author.username) + ')</span>' +
           (post.forum_id ? '<span class="post-author">🧀</span>' : '') +
           '<span class="post-time">· ' + timeAgo(post.created_at) + '</span>' +
         '</div>' +
@@ -1134,15 +1150,18 @@ function renderPostCard(post) {
 }
 
 function renderReplyCard(postId, c) {
+  const cached = profilesCache[c.user_id];
+  const authorName = (cached && cached.display_name) || c.author_name || '';
+  const authorHandle = (cached && cached.username) || c.author_handle || '';
   return '<div class="reply-item" id="comment-' + c.id + '">' +
     '<div class="reply-header">' +
       '<div class="reply-user-wrap">' +
-        '<span class="reply-author" onclick="openUserProfile(\'' + c.user_id + '\')">' + escapeHtml(c.author_name) + ' (' + escapeHtml(c.author_handle) + ')</span>' +
+        '<span class="reply-author" onclick="openUserProfile(\'' + c.user_id + '\')">' + escapeHtml(authorName) + ' (' + escapeHtml(authorHandle) + ')</span>' +
         (c.reply_to_handle ? '<span class="reply-tag">→ ' + escapeHtml(c.reply_to_handle) + '</span>' : '') +
         '<span class="reply-time">· ' + timeAgo(c.created_at) + '</span>' +
       '</div>' +
       '<div style="display:flex; gap:6px;">' +
-        '<span class="reply-action-btn" onclick="setReplyTarget(\'' + postId + '\', \'' + escapeHtml(c.author_handle) + '\')">Responder</span>' +
+        '<span class="reply-action-btn" onclick="setReplyTarget(\'' + postId + '\', \'' + escapeHtml(authorHandle) + '\')">Responder</span>' +
         (String(c.user_id) === String(session.user.id) ? '<button class="delete-comment-btn" onclick="deleteComment(\'' + c.id + '\')">🗑️</button>' : '') +
       '</div>' +
     '</div>' +
@@ -1495,6 +1514,13 @@ async function renderProfile(userId) {
     profileData = data;
   }
 
+  // Actualizar caché con este perfil también
+  profilesCache[targetId] = {
+    avatar_url: profileData.avatar_url,
+    display_name: profileData.display_name,
+    username: profileData.username
+  };
+
   document.getElementById('profileBanner').style.backgroundImage = profileData.banner_url ? "url('" + profileData.banner_url + "')" : 'none';
   document.getElementById('profileAvatarImg').src = profileData.avatar_url || '';
   document.getElementById('profileDisplayName').textContent = profileData.display_name || '';
@@ -1604,9 +1630,9 @@ async function saveName() {
   if (error) { showToast('Error: ' + error.message, 'error'); return; }
   profile.display_name = newName;
   profile.last_name_change = Date.now();
+  profilesCache[profile.id] = { avatar_url: profile.avatar_url, display_name: profile.display_name, username: profile.username };
   await supabaseClient.from('posts').update({ author_name: newName }).eq('user_id', session.user.id);
   await supabaseClient.from('comments').update({ author_name: newName }).eq('user_id', session.user.id);
-  await supabaseClient.from('forums').update({ creator_handle: profile.username }).eq('creator_id', session.user.id);
   cancelEditName();
   await loadAllData();
   renderProfile();
@@ -1641,6 +1667,7 @@ async function saveUsername() {
     await supabaseClient.from('gallery').update({ uploader_handle: newUsername }).eq('user_id', session.user.id);
     profile.username = newUsername;
     profile.last_username_change = Date.now();
+    profilesCache[profile.id] = { avatar_url: profile.avatar_url, display_name: profile.display_name, username: profile.username };
     cancelEditUsername();
     await loadAllData();
     renderProfile();
@@ -1658,10 +1685,11 @@ async function changeProfileAvatar(event) {
     const { error } = await supabaseClient.from('profiles').update({ avatar_url: url }).eq('id', session.user.id);
     if (error) throw error;
 
-    // 🔄 Actualizar el avatar en los posts existentes
+    // Actualizar también en posts (respaldo)
     await supabaseClient.from('posts').update({ avatar_url: url }).eq('user_id', session.user.id);
 
     profile.avatar_url = url;
+    profilesCache[profile.id] = { avatar_url: url, display_name: profile.display_name, username: profile.username };
     document.getElementById('headerAvatar').src = url;
     await loadPosts();
     await loadAllComments();
@@ -1698,26 +1726,22 @@ async function deleteAccount() {
     const myUid = session.user.id;
     const myHandle = profile.username;
 
-    // Quitar mis likes de posts ajenos
     const { data: likedPosts } = await supabaseClient.from('posts').select('id, liked_by').contains('liked_by', [myHandle]);
     for (const p of (likedPosts || [])) {
       const newLiked = (p.liked_by || []).filter(function(h){ return h !== myHandle; });
       await supabaseClient.from('posts').update({ liked_by: newLiked }).eq('id', p.id);
     }
-    // Quitar mis likes de galería ajena
     const { data: likedGallery } = await supabaseClient.from('gallery').select('id, liked_by').contains('liked_by', [myHandle]);
     for (const g of (likedGallery || [])) {
       const newLiked = (g.liked_by || []).filter(function(h){ return h !== myHandle; });
       await supabaseClient.from('gallery').update({ liked_by: newLiked }).eq('id', g.id);
     }
-    // Quitarme de miembros de foros
     const { data: joinedForums } = await supabaseClient.from('forums').select('id, members').contains('members', [myHandle]);
     for (const f of (joinedForums || [])) {
       const newMembers = (f.members || []).filter(function(h){ return h !== myHandle; });
       await supabaseClient.from('forums').update({ members: newMembers }).eq('id', f.id);
     }
 
-    // Borrar mis datos
     await supabaseClient.from('posts').delete().eq('user_id', myUid);
     await supabaseClient.from('comments').delete().eq('user_id', myUid);
     await supabaseClient.from('forums').delete().eq('creator_id', myUid);
@@ -1818,9 +1842,10 @@ function renderSearchResults(users, posts, forums, gallery, q) {
     html += '<div class="search-group-title">📝 Posts</div>';
     html += posts.map(function(p){
       const preview = (p.content || '').slice(0, 50);
+      const a = getAuthorInfo(p);
       return '<div class="search-result-item" onclick="closeSearchDropdown(); navigateToPost(\'' + p.id + '\')">' +
         (p.media_url && p.media_type === 'image' ? '<img class="search-result-thumb" src="' + p.media_url + '">' : '<div class="search-result-icon">📝</div>') +
-        '<div class="search-result-info"><div class="search-result-title">' + escapeHtml(preview) + '</div><div class="search-result-sub">' + escapeHtml(p.author_name) + ' (' + escapeHtml(p.author_handle) + ')</div></div>' +
+        '<div class="search-result-info"><div class="search-result-title">' + escapeHtml(preview) + '</div><div class="search-result-sub">' + escapeHtml(a.display_name) + ' (' + escapeHtml(a.username) + ')</div></div>' +
       '</div>';
     }).join('');
   }
