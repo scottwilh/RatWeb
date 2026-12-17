@@ -218,7 +218,6 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .blocked-banner .blocked-title { font-size: 14px; font-weight: bold; color: var(--text); }
 .blocked-banner .blocked-sub { font-size: 11px; color: var(--text-muted); }
 
-/* ===== SUSPENSION / BAN BANNERS ===== */
 .suspension-banner { background: #d9a441; color: #1a1418; border-bottom: 3px solid var(--border); padding: 8px 12px; font-size: 11px; font-weight: bold; text-align: center; flex-shrink: 0; display: none; }
 .suspension-banner.show { display: block; }
 .ban-overlay { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background: var(--bg); z-index: 99990; justify-content: center; align-items: center; padding: 20px; text-align: center; }
@@ -228,7 +227,6 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .ban-title { font-size: 18px; font-weight: bold; color: var(--danger); font-family: 'Georgia', serif; font-style: italic; }
 .ban-reason { font-size: 12px; color: var(--text-soft); }
 
-/* ===== ADMIN PANEL ===== */
 .admin-tabs { display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0; padding-bottom: 2px; }
 .admin-tab { background: var(--bg-card); color: var(--text); border: 2px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: inherit; white-space: nowrap; }
 .admin-tab.active { background: var(--primary); color: #fff; }
@@ -569,7 +567,6 @@ Iniciar sesión con Google
   </div>
 </div>
 
-<!-- ===== 👑 ADMIN PANEL ===== -->
 <div id="admin" class="section">
   <div class="admin-tabs">
     <button class="admin-tab active" data-atab="profiles" onclick="setAdminTab('profiles')">👥 Perfiles</button>
@@ -605,7 +602,6 @@ Iniciar sesión con Google
   </div>
 </div>
 
-<!-- ===== MODAL GENÉRICO PEQUEÑO (denuncias / verificación / suspensión) ===== -->
 <div id="smallModalOverlay" class="modal-small-overlay">
   <div class="modal-small-card">
     <div class="modal-small-title" id="smallModalTitle">...</div>
@@ -675,24 +671,11 @@ function isBlockedByHandle(handle) {
   return entry ? blockedIds.has(String(entry.id)) : false;
 }
 function isMineAdmin() { return !!(profile && profile.is_admin); }
-function isVerifiedUser(userId) {
-  const c = profilesCache[userId];
-  return !!(c && c.is_verified);
-}
-function isVerifiedHandle(handle) {
-  const entry = Object.values(profilesCache).find(function(p){ return p.username === handle; });
-  return !!(entry && entry.is_verified);
-}
 function amISuspended() {
   if (!profile) return false;
   return !!(profile.suspended_until && Number(profile.suspended_until) > Date.now());
 }
-function amIBanned() {
-  return !!(profile && profile.is_banned);
-}
-function isAdminProfileUsername(u) {
-  return String(u) === '@scottwilh';
-}
+function amIBanned() { return !!(profile && profile.is_banned); }
 
 // ======================== TOASTS ========================
 function showToast(message, type, duration) {
@@ -878,7 +861,6 @@ async function loadBlockedIds() {
   if (error) { console.error(error); return; }
   blockedIds = new Set((data || []).map(function(b){ return String(b.blocked_id); }));
 }
-
 async function toggleBlockUser() {
   if (!viewingUserId || String(viewingUserId) === String(session.user.id)) return;
   const targetId = String(viewingUserId);
@@ -911,7 +893,6 @@ async function toggleBlockUser() {
 // ======================== DENUNCIAS ========================
 function openReportModal(targetType, targetId, targetUserId, targetHandle) {
   if (!session) return;
-  // targetId puede ser profileId si es perfil
   let tUser = targetUserId;
   let tHandle = targetHandle;
   if (targetType === 'profile') {
@@ -1050,7 +1031,6 @@ function closeNotifOnClickOutside(e) {
     document.removeEventListener('click', closeNotifOnClickOutside);
   }
 }
-
 async function openNotification(notifId) {
   const n = notifications.find(function(x){ return String(x.id) === String(notifId); });
   if (!n) return;
@@ -1081,7 +1061,6 @@ async function openNotification(notifId) {
     }
   }
 }
-
 async function navigateToPost(postId, commentId) {
   let post = posts.find(function(p){ return String(p.id) === String(postId); });
   if (!post) {
@@ -1109,7 +1088,6 @@ async function navigateToPost(postId, commentId) {
     scrollAndHighlight(targetId, 'highlight-target');
   }, 250);
 }
-
 function scrollAndHighlight(elementId, highlightClass) {
   const el = document.getElementById(elementId);
   if (!el) return;
@@ -1117,7 +1095,6 @@ function scrollAndHighlight(elementId, highlightClass) {
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   setTimeout(function(){ el.classList.remove(highlightClass); }, 1800);
 }
-
 async function markAllNotificationsRead(event) {
   if (event) event.stopPropagation();
   const unreadIds = notifications.filter(function(n){ return !n.is_read; }).map(function(n){ return n.id; });
@@ -1240,13 +1217,17 @@ async function checkSessionAndProfile() {
     display_name: profile.display_name,
     username: profile.username,
     is_verified: !!profile.is_verified,
-    is_admin: !!profile.is_admin
+    is_admin: !!profile.is_admin,
+    is_banned: !!profile.is_banned,
+    suspended_until: profile.suspended_until,
+    ban_reason: profile.ban_reason,
+    suspension_reason: profile.suspension_reason,
+    bio: profile.bio,
+    joined_at: profile.joined_at
   };
 
-  // Mostrar botón 👑 Panel solo si es admin
   if (profile.is_admin) document.getElementById('btn-admin').classList.remove('hidden');
 
-  // Chequear baneo/suspensión
   checkSuspensionUI();
   if (amIBanned()) return;
 
@@ -1972,27 +1953,32 @@ async function renderProfile(userId) {
   const blockedBanner = document.getElementById('profileBlockedBanner');
   const postsSection = document.getElementById('profilePostsSection');
 
-  // Verificación badge
   const verifiedBadge = document.getElementById('profileVerifiedBadge');
   if (profileData.is_verified) verifiedBadge.classList.remove('hidden');
   else verifiedBadge.classList.add('hidden');
 
-  // Botón pedir verificación: SOLO si es perfil de @scottwilh, NO es propio, y no está verificado
+  // 🆕 Botón pedir verificación: SOLO en el perfil de @scottwilh, para otros usuarios
   const verifyBtn = document.getElementById('requestVerifyBtn');
   const isCreatorProfile = String(profileData.username || '').toLowerCase() === '@scottwilh';
-  if (!isOwn && isCreatorProfile && !isTargetBlocked && !profileData.is_verified) {
-    verifyBtn.classList.remove('hidden');
-    // Revisar estado de solicitud
-    const { data: req } = await supabaseClient.from('verification_requests').select('status').eq('user_id', session.user.id).maybeSingle();
-    if (req && req.status === 'pending') {
-      verifyBtn.textContent = '⏳ Solicitud pendiente';
+  if (!isOwn && isCreatorProfile && !isTargetBlocked) {
+    const visitorProfile = profilesCache[session.user.id];
+    if (visitorProfile && visitorProfile.is_verified) {
+      verifyBtn.textContent = '✅ Ya eres verificado';
       verifyBtn.disabled = true;
-    } else if (req && req.status === 'approved') {
-      verifyBtn.textContent = '✅ Verificado';
-      verifyBtn.disabled = true;
+      verifyBtn.classList.remove('hidden');
     } else {
-      verifyBtn.textContent = '✅ Pedir verificación';
-      verifyBtn.disabled = false;
+      const { data: req } = await supabaseClient.from('verification_requests').select('status').eq('user_id', session.user.id).maybeSingle();
+      verifyBtn.classList.remove('hidden');
+      if (req && req.status === 'pending') {
+        verifyBtn.textContent = '⏳ Solicitud pendiente';
+        verifyBtn.disabled = true;
+      } else if (req && req.status === 'approved') {
+        verifyBtn.textContent = '✅ Verificado';
+        verifyBtn.disabled = true;
+      } else {
+        verifyBtn.textContent = '✅ Pedir verificación';
+        verifyBtn.disabled = false;
+      }
     }
   } else {
     verifyBtn.classList.add('hidden');
@@ -2645,7 +2631,6 @@ document.addEventListener('click', function(e){
   if (dd && dd.classList.contains('open') && !dd.contains(e.target) && e.target !== input) {
     closeSearchDropdown();
   }
-  // cerrar menús de post
   if (!e.target.closest('.options-menu') && !e.target.classList.contains('post-options-btn')) {
     document.querySelectorAll('.options-menu').forEach(function(m){ m.style.display = 'none'; });
   }
