@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>RatWeb</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -106,7 +109,7 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .btn-publish:active { transform: scale(0.96); }
 .btn-publish:disabled { background-color: #666; color: #aaa; border-color: #444; cursor: not-allowed; }
 .file-label { background-color: var(--bg-tag); color: var(--text); border: 2px solid var(--border); border-radius: 10px; padding: 4px 8px; font-size: 10px; font-weight: bold; cursor: pointer; display: inline-block; }
-.btn-back { background-color: var(--bg-nav); color: var(--text); border: 2px solid var(--border); border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: bold; cursor: pointer; align-self: flex-start; flex-shrink: 0; }
+.btn-back { background-color: var(--bg-nav); color: var(--text); border: 2px solid var(--border); border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: bold; cursor: pointer; flex-shrink: 0; }
 .preview-attachment { display: none; position: relative; margin-top: 4px; padding: 4px; background: var(--bg-reply); border: 1.5px dashed var(--border); border-radius: 8px; }
 .preview-attachment.show { display: block; }
 .preview-attachment img, .preview-attachment video { max-width: 100%; max-height: 120px; border-radius: 6px; display: block; margin: 0 auto; }
@@ -170,6 +173,12 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .visibility-selector { display: flex; gap: 10px; font-size: 11px; font-weight: bold; align-items: center; color: var(--text); flex-wrap: wrap; }
 .visibility-selector label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
 
+/* ===== PERFIL CON BARRA SUPERIOR ===== */
+.profile-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-shrink: 0; }
+.profile-block-btn { background: var(--danger); color: #fff; border: 2px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: inherit; box-shadow: 2px 2px 0 var(--border); transition: transform 0.1s; }
+.profile-block-btn:active { transform: scale(0.95); }
+.profile-block-btn.unblock { background: var(--bg-nav); color: var(--text); }
+
 .profile-card { background-color: var(--bg-card); border: 2px solid var(--border); border-radius: 14px; display: flex; flex-direction: column; width: 100%; min-width: 0; overflow: visible; position: relative; }
 .profile-banner { height: 100px; min-height: 100px; max-height: 100px; flex-shrink: 0; background-color: var(--primary); background-size: cover; background-position: center; border-bottom: 2px solid var(--border); position: relative; width: 100%; border-top-left-radius: 12px; border-top-right-radius: 12px; overflow: hidden; }
 .profile-edit-banner-btn { position: absolute; bottom: 6px; right: 6px; background: var(--bg-card); color: var(--text); border: 2px solid var(--border); border-radius: 8px; padding: 3px 6px; font-size: 12px; cursor: pointer; z-index: 10; }
@@ -197,12 +206,7 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .profile-edit-box input { flex: 1; min-width: 100px; border: 1.5px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 11px; outline: none; font-family: inherit; background: var(--bg-input); color: var(--text); }
 .profile-cooldown-note { font-size: 9.5px; color: var(--text-muted); font-style: italic; min-height: 12px; margin-top: 2px; }
 
-/* 🆕 BOTÓN BLOQUEAR EN ESQUINA */
-.profile-block-btn { position: absolute; top: 8px; right: 8px; z-index: 15; background: var(--danger); color: #fff; border: 2px solid var(--border); border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: bold; cursor: pointer; font-family: inherit; box-shadow: 2px 2px 0 var(--border); transition: transform 0.1s; }
-.profile-block-btn:active { transform: scale(0.95); }
-.profile-block-btn.unblock { background: var(--bg-nav); color: var(--text); }
-
-.blocked-banner { margin: 12px; padding: 16px; background: var(--bg-reply); border: 2px dashed var(--danger); border-radius: 12px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.blocked-banner { padding: 16px; background: var(--bg-reply); border: 2px dashed var(--danger); border-radius: 12px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
 .blocked-banner .blocked-icon { font-size: 32px; }
 .blocked-banner .blocked-title { font-size: 14px; font-weight: bold; color: var(--text); }
 .blocked-banner .blocked-sub { font-size: 11px; color: var(--text-muted); }
@@ -427,68 +431,75 @@ Iniciar sesión con Google
 <div id="galleryContainer" class="gallery-grid" style="flex:1; overflow-y:auto; padding-bottom:8px;"></div>
 </div>
 
+<!-- ===== PERFIL ===== -->
 <div id="perfil" class="section">
-<button class="btn-back hidden" id="profileBackBtn" onclick="backFromUserProfile()">⬅ Volver</button>
-<div class="profile-card">
-  <!-- 🆕 Botón bloquear/desbloquear -->
-  <button id="profileBlockBtn" class="profile-block-btn hidden" onclick="toggleBlockUser()">🚫 Bloquear</button>
-
-  <div class="profile-banner" id="profileBanner">
-    <label class="profile-edit-banner-btn" id="editBannerBtn" title="Cambiar banner" for="bannerFile">🖼️</label>
-    <input type="file" id="bannerFile" accept="image/*" style="position:absolute; width:0; height:0; opacity:0; overflow:hidden;" onchange="changeBanner(event)">
+  <!-- 🆕 Barra superior con Volver + Bloquear/Desbloquear -->
+  <div class="profile-top-bar">
+    <button class="btn-back hidden" id="profileBackBtn" onclick="backFromUserProfile()">⬅ Volver</button>
+    <button id="profileBlockBtn" class="profile-block-btn hidden" onclick="toggleBlockUser()">🚫 Bloquear</button>
   </div>
-  <div class="profile-avatar-row">
-    <div class="profile-avatar-wrap">
-      <img id="profileAvatarImg" class="profile-avatar">
-      <label class="profile-edit-avatar-btn" id="editAvatarBtn" title="Cambiar foto" for="profileAvatarFile">🖼️</label>
-      <input type="file" id="profileAvatarFile" accept="image/*" style="position:absolute; width:0; height:0; opacity:0; overflow:hidden;" onchange="changeProfileAvatar(event)">
+
+  <div class="profile-card">
+    <div class="profile-banner" id="profileBanner">
+      <label class="profile-edit-banner-btn" id="editBannerBtn" title="Cambiar banner" for="bannerFile">🖼️</label>
+      <input type="file" id="bannerFile" accept="image/*" style="position:absolute; width:0; height:0; opacity:0; overflow:hidden;" onchange="changeBanner(event)">
+    </div>
+    <div class="profile-avatar-row">
+      <div class="profile-avatar-wrap">
+        <img id="profileAvatarImg" class="profile-avatar">
+        <label class="profile-edit-avatar-btn" id="editAvatarBtn" title="Cambiar foto" for="profileAvatarFile">🖼️</label>
+        <input type="file" id="profileAvatarFile" accept="image/*" style="position:absolute; width:0; height:0; opacity:0; overflow:hidden;" onchange="changeProfileAvatar(event)">
+      </div>
+    </div>
+    <div class="profile-info">
+      <div class="profile-name-row">
+        <span id="profileDisplayName" class="profile-display-name"></span>
+        <span class="profile-edit-pencil hidden" id="editNamePencil" onclick="startEditName()" title="Editar nombre">✏️</span>
+      </div>
+      <div id="editNameBox" class="profile-edit-box hidden">
+        <input type="text" id="editNameInput" maxlength="30" placeholder="Nuevo nombre">
+        <button class="btn-publish" onclick="saveName()">Guardar</button>
+        <button class="btn-back" onclick="cancelEditName()">Cancelar</button>
+      </div>
+      <div id="nameCooldownNote" class="profile-cooldown-note"></div>
+
+      <div class="profile-name-row">
+        <span id="profileUsername" class="profile-username"></span>
+        <span class="profile-edit-pencil hidden" id="editUsernamePencil" onclick="startEditUsername()" title="Editar @usuario">✏️</span>
+      </div>
+      <div id="editUsernameBox" class="profile-edit-box hidden">
+        <input type="text" id="editUsernameInput" maxlength="20" placeholder="Nuevo @usuario">
+        <button class="btn-publish" onclick="saveUsername()">Guardar</button>
+        <button class="btn-back" onclick="cancelEditUsername()">Cancelar</button>
+      </div>
+      <div id="usernameCooldownNote" class="profile-cooldown-note"></div>
+
+      <textarea id="profileBioInput" class="profile-bio-input" maxlength="150" placeholder="Cuéntanos sobre ti... 🐭" onblur="saveBio()"></textarea>
+      <div id="profileBioDisplay" class="profile-bio-display hidden"></div>
+      <div class="profile-stats-row">
+        <div class="profile-stat-item"><strong id="statPosts">0</strong><span>Posts</span></div>
+        <div class="profile-stat-item"><strong id="statGallery">0</strong><span>Fotos</span></div>
+        <div class="profile-stat-item"><strong id="statForums">0</strong><span>Foros</span></div>
+        <div class="profile-stat-item"><strong id="statCheese">0</strong><span>🧀 Likes</span></div>
+      </div>
+      <button class="btn-logout" id="logoutBtn" onclick="logoutUser()">🚪 Cerrar Sesión</button>
+      <button class="btn-delete-account" id="deleteAccountBtn" onclick="deleteAccount()">🗑️ Eliminar Cuenta</button>
+      <div id="profileJoinedNote" class="profile-joined-note"></div>
     </div>
   </div>
-  <div class="profile-info">
-    <div class="profile-name-row">
-      <span id="profileDisplayName" class="profile-display-name"></span>
-      <span class="profile-edit-pencil hidden" id="editNamePencil" onclick="startEditName()" title="Editar nombre">✏️</span>
-    </div>
-    <div id="editNameBox" class="profile-edit-box hidden">
-      <input type="text" id="editNameInput" maxlength="30" placeholder="Nuevo nombre">
-      <button class="btn-publish" onclick="saveName()">Guardar</button>
-      <button class="btn-back" onclick="cancelEditName()">Cancelar</button>
-    </div>
-    <div id="nameCooldownNote" class="profile-cooldown-note"></div>
 
-    <div class="profile-name-row">
-      <span id="profileUsername" class="profile-username"></span>
-      <span class="profile-edit-pencil hidden" id="editUsernamePencil" onclick="startEditUsername()" title="Editar @usuario">✏️</span>
-    </div>
-    <div id="editUsernameBox" class="profile-edit-box hidden">
-      <input type="text" id="editUsernameInput" maxlength="20" placeholder="Nuevo @usuario">
-      <button class="btn-publish" onclick="saveUsername()">Guardar</button>
-      <button class="btn-back" onclick="cancelEditUsername()">Cancelar</button>
-    </div>
-    <div id="usernameCooldownNote" class="profile-cooldown-note"></div>
-
-    <textarea id="profileBioInput" class="profile-bio-input" maxlength="150" placeholder="Cuéntanos sobre ti... 🐭" onblur="saveBio()"></textarea>
-    <div id="profileBioDisplay" class="profile-bio-display hidden"></div>
-    <div class="profile-stats-row">
-      <div class="profile-stat-item"><strong id="statPosts">0</strong><span>Posts</span></div>
-      <div class="profile-stat-item"><strong id="statGallery">0</strong><span>Fotos</span></div>
-      <div class="profile-stat-item"><strong id="statForums">0</strong><span>Foros</span></div>
-      <div class="profile-stat-item"><strong id="statCheese">0</strong><span>🧀 Likes</span></div>
-    </div>
-    <button class="btn-logout" id="logoutBtn" onclick="logoutUser()">🚪 Cerrar Sesión</button>
-    <button class="btn-delete-account" id="deleteAccountBtn" onclick="deleteAccount()">🗑️ Eliminar Cuenta</button>
-    <div id="profileJoinedNote" class="profile-joined-note"></div>
+  <!-- Posts del perfil (se oculta al bloquear) -->
+  <div class="profile-posts-section" id="profilePostsSection">
+    <div class="profile-posts-title" id="profilePostsTitle">📝 Mis posts</div>
+    <div id="myProfilePosts" class="profile-posts-list"></div>
   </div>
-</div>
-<div class="profile-posts-section" id="profilePostsSection">
-  <div class="profile-posts-title" id="profilePostsTitle">📝 Mis posts</div>
-  <div id="myProfilePosts" class="profile-posts-list"></div>
-</div>
-<div id="profileBlockedBanner" class="blocked-banner hidden">
-  <div class="blocked-icon">🚫</div>
-  <div class="blocked-title">Usuario bloqueado</div>
-  <div class="blocked-sub">No ves su contenido ni foto de perfil. Pulsa "Desbloquear" arriba a la derecha para volver a verlo.</div>
-</div>
+
+  <!-- Cartel compacto cuando está bloqueado -->
+  <div id="profileBlockedBanner" class="blocked-banner hidden">
+    <div class="blocked-icon">🚫</div>
+    <div class="blocked-title">Usuario bloqueado</div>
+    <div class="blocked-sub">No ves su contenido ni su foto de perfil. Pulsa "🔓 Desbloquear" arriba a la derecha para volver a verlo.</div>
+  </div>
 </div>
 </main>
 </div>
@@ -548,7 +559,7 @@ let posts = [];
 let forums = [];
 let gallery = [];
 let profilesCache = {};
-let blockedIds = new Set(); // 🆕 IDs que YO bloqueé
+let blockedIds = new Set();
 let currentForumId = null;
 let editingForumId = null;
 let openRepliesBoxes = {};
@@ -564,10 +575,7 @@ let searchTab = 'all';
 let confirmResolver = null;
 let initialLoadDone = false;
 
-// 🆕 ¿Está bloqueado este usuario?
-function isBlocked(userId) {
-  return blockedIds.has(String(userId));
-}
+function isBlocked(userId) { return blockedIds.has(String(userId)); }
 function isBlockedByHandle(handle) {
   if (!handle) return false;
   const entry = Object.values(profilesCache).find(function(p){ return p.username === handle; });
@@ -693,13 +701,8 @@ function getAuthorInfo(post) {
     username: post.author_handle || ''
   };
 }
-// 🆕 Filtro maestro: ¿debo ocultar este contenido?
-function shouldHideContent(userId) {
-  return isBlocked(userId);
-}
-function shouldHideForum(forum) {
-  return isBlocked(forum.creator_id);
-}
+function shouldHideContent(userId) { return isBlocked(userId); }
+function shouldHideForum(forum) { return isBlocked(forum.creator_id); }
 
 // ======================== SKELETONS ========================
 function renderFeedSkeletons(count) {
@@ -767,10 +770,6 @@ async function toggleBlockUser() {
   if (currentForumId) renderForumPosts();
 }
 
-function setupBlocksRealtime() {
-  // Se incluye en el canal principal (ver setupRealtime)
-}
-
 // ======================== NOTIFICACIONES ========================
 async function loadNotifications() {
   if (!session) return;
@@ -783,10 +782,7 @@ function renderNotifications() {
   const badge = document.getElementById('notifBadge');
   const list = document.getElementById('notifList');
   if (!badge || !list) return;
-  // 🆕 filtrar notificaciones de bloqueados
-  const visibleNotifs = notifications.filter(function(n){
-    return !isBlockedByHandle(n.from_handle);
-  });
+  const visibleNotifs = notifications.filter(function(n){ return !isBlockedByHandle(n.from_handle); });
   const unread = visibleNotifs.filter(function(n){ return !n.is_read; }).length;
   if (unread > 0) { badge.textContent = unread > 99 ? '99+' : unread; badge.style.display = 'flex'; }
   else { badge.style.display = 'none'; }
@@ -855,11 +851,8 @@ async function navigateToPost(postId, commentId) {
 
   if (post.forum_id) {
     const forum = forums.find(function(f){ return String(f.id) === String(post.forum_id); });
-    if (forum) {
-      await openForum(post.forum_id);
-    } else {
-      showSection('foros');
-    }
+    if (forum) await openForum(post.forum_id);
+    else showSection('foros');
   } else {
     showSection('menu');
   }
@@ -1000,7 +993,7 @@ async function checkSessionAndProfile() {
     return;
   }
   profile = profileData;
-  profilesCache[profile.id] = { avatar_url: profile.avatar_url, display_name: profile.display_name, username: profile.username, id: profile.id };
+  profilesCache[profile.id] = { id: profile.id, avatar_url: profile.avatar_url, display_name: profile.display_name, username: profile.username };
   document.getElementById('loginOverlay').style.display = 'none';
   document.getElementById('setupOverlay').classList.remove('show');
   document.getElementById('appHeader').style.display = 'flex';
@@ -1011,7 +1004,7 @@ async function checkSessionAndProfile() {
   renderForumSkeletons(3);
   renderGallerySkeletons(6);
 
-  await loadBlockedIds(); // 🆕
+  await loadBlockedIds();
   await loadAllData();
   setupRealtime();
   await loadNotifications();
@@ -1074,9 +1067,7 @@ async function loadProfilesCache() {
   (data || []).forEach(function(p){
     profilesCache[p.id] = { id: p.id, avatar_url: p.avatar_url, display_name: p.display_name, username: p.username };
   });
-  if (profile) {
-    profilesCache[profile.id] = { id: profile.id, avatar_url: profile.avatar_url, display_name: profile.display_name, username: profile.username };
-  }
+  if (profile) profilesCache[profile.id] = { id: profile.id, avatar_url: profile.avatar_url, display_name: profile.display_name, username: profile.username };
 }
 async function loadPosts() {
   const { data, error } = await supabaseClient.from('posts').select('*').order('created_at', { ascending: false });
@@ -1128,18 +1119,17 @@ function setupRealtime() {
       if (currentForumId) renderForumPosts();
       if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId);
     })
-    // 🆕 Realtime blocks
     .on('postgres_changes', { event: '*', schema: 'public', table: 'blocks' }, function(payload){
       if (!session) return;
       if (payload.new && String(payload.new.blocker_id) === String(session.user.id)) {
-        // Recién bloqueado o cambios
         if (payload.eventType === 'INSERT') blockedIds.add(String(payload.new.blocked_id));
-        if (payload.eventType === 'DELETE') blockedIds.delete(String(payload.old.blocked_id));
-        if (payload.eventType === 'DELETE' && payload.old && String(payload.old.blocker_id) === String(session.user.id)) blockedIds.delete(String(payload.old.blocked_id));
-        renderPosts(); renderForums(); renderGallery();
-        if (currentForumId) renderForumPosts();
-        if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId);
       }
+      if (payload.old && String(payload.old.blocker_id) === String(session.user.id)) {
+        blockedIds.delete(String(payload.old.blocked_id));
+      }
+      renderPosts(); renderForums(); renderGallery();
+      if (currentForumId) renderForumPosts();
+      if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId);
     })
     .subscribe();
 }
@@ -1202,7 +1192,6 @@ function renderForumPosts() {
 }
 
 function renderPostCard(post) {
-  // 🆕 Si el autor está bloqueado, no renderizamos (por si acaso)
   if (shouldHideContent(post.user_id)) return '';
   const isMine = String(post.user_id) === String(session.user.id);
   const isLiked = (post.liked_by || []).indexOf(profile.username) !== -1;
@@ -1402,7 +1391,7 @@ function renderForums(filteredList) {
   if (!container) return;
   updateForumCounter();
   let list = filteredList || forums;
-  list = list.filter(function(f){ return !shouldHideForum(f); }); // 🆕 ocultar foros de bloqueados
+  list = list.filter(function(f){ return !shouldHideForum(f); });
   if (list.length === 0) { container.innerHTML = '<p style="font-size:11px; text-align:center; color:var(--text-muted); padding:12px;">🐭 No hay foros.</p>'; return; }
   container.innerHTML = list.map(function(f){
     const isJoined = (f.members || []).indexOf(profile.username) !== -1;
@@ -1550,7 +1539,6 @@ function renderGallery() {
   const container = document.getElementById('galleryContainer');
   if (!container) return;
   let visible = gallery.filter(function(g){ return g.visibility !== 'private' || String(g.user_id) === String(session.user.id); });
-  // 🆕 ocultar galería de bloqueados
   visible = visible.filter(function(g){ return !shouldHideContent(g.user_id); });
   if (visible.length === 0) { container.innerHTML = '<p style="font-size:11px; text-align:center; color:var(--text-muted); padding:12px; grid-column:1/-1;">🐭 No hay imágenes.</p>'; return; }
   container.innerHTML = visible.map(function(item){
@@ -1606,11 +1594,6 @@ async function renderProfile(userId) {
   let profileData;
   if (isOwn && profile) {
     profileData = profile;
-  } else if (profilesCache[targetId] && profilesCache[targetId].display_name) {
-    profileData = Object.assign({ id: targetId }, profilesCache[targetId]);
-    // Para el perfil abierto, mejor traer completo de DB
-    const { data } = await supabaseClient.from('profiles').select('*').eq('id', targetId).single();
-    if (data) profileData = data;
   } else {
     const { data, error } = await supabaseClient.from('profiles').select('*').eq('id', targetId).single();
     if (error || !data) { console.error(error); return; }
@@ -1624,9 +1607,13 @@ async function renderProfile(userId) {
     username: profileData.username
   };
 
-  // 🆕 Botón bloquear/desbloquear en la esquina
+  // Barra superior: Volver (izquierda) + Bloquear/Desbloquear (derecha)
+  const backBtn = document.getElementById('profileBackBtn');
   const blockBtn = document.getElementById('profileBlockBtn');
-  if (!isOwn) {
+  backBtn.classList.toggle('hidden', isOwn);
+  if (isOwn) {
+    blockBtn.classList.add('hidden');
+  } else {
     blockBtn.classList.remove('hidden');
     if (isTargetBlocked) {
       blockBtn.textContent = '🔓 Desbloquear';
@@ -1635,17 +1622,16 @@ async function renderProfile(userId) {
       blockBtn.textContent = '🚫 Bloquear';
       blockBtn.classList.remove('unblock');
     }
-  } else {
-    blockBtn.classList.add('hidden');
   }
 
-  // 🆕 Si está bloqueado: mostrar banner y ocultar foto/contenido
   const blockedBanner = document.getElementById('profileBlockedBanner');
   const postsSection = document.getElementById('profilePostsSection');
+
   if (isTargetBlocked) {
     blockedBanner.classList.remove('hidden');
     postsSection.classList.add('hidden');
     document.getElementById('profileBanner').style.backgroundImage = 'none';
+    document.getElementById('profileBanner').style.backgroundColor = 'var(--primary)';
     document.getElementById('profileAvatarImg').src = DEFAULT_AVATAR;
     document.getElementById('profileDisplayName').textContent = '🚫 Usuario bloqueado';
     document.getElementById('profileUsername').textContent = '';
@@ -1661,11 +1647,11 @@ async function renderProfile(userId) {
     document.getElementById('editAvatarBtn').classList.add('hidden');
     document.getElementById('logoutBtn').classList.add('hidden');
     document.getElementById('deleteAccountBtn').classList.add('hidden');
-    document.getElementById('profileBackBtn').classList.remove('hidden');
     document.getElementById('editNamePencil').classList.add('hidden');
     document.getElementById('editUsernamePencil').classList.add('hidden');
     document.getElementById('editNameBox').classList.add('hidden');
     document.getElementById('editUsernameBox').classList.add('hidden');
+    document.getElementById('profilePostsTitle').textContent = '';
     return;
   } else {
     blockedBanner.classList.add('hidden');
@@ -1693,7 +1679,6 @@ async function renderProfile(userId) {
   document.getElementById('editAvatarBtn').classList.toggle('hidden', !isOwn);
   document.getElementById('logoutBtn').classList.toggle('hidden', !isOwn);
   document.getElementById('deleteAccountBtn').classList.toggle('hidden', !isOwn);
-  document.getElementById('profileBackBtn').classList.toggle('hidden', isOwn);
 
   if (isOwn) {
     document.getElementById('editNamePencil').classList.remove('hidden');
@@ -1828,7 +1813,7 @@ async function saveUsername() {
   }
 }
 
-// ======================== FIN PERFIL EDICIÓN ========================
+// ======================== AVATAR / BANNER / DELETE ========================
 async function changeProfileAvatar(event) {
   const file = event.target.files[0]; if (!file) return;
   try {
@@ -2060,4 +2045,4 @@ supabaseClient.auth.onAuthStateChange(function(event, newSession){
 });
 </script>
 </body>
-  </html>
+</html>
