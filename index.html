@@ -233,6 +233,8 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .admin-content { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 10px; }
 .admin-item { background: var(--bg-card); border: 2px solid var(--border); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
 .admin-item-row { display: flex; gap: 8px; align-items: center; }
+.admin-item-row.clickable { cursor: pointer; }
+.admin-item-row.clickable:hover .admin-item-name { color: var(--text-accent); text-decoration: underline; }
 .admin-item-avatar { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--border); object-fit: cover; flex-shrink: 0; }
 .admin-item-info { flex: 1; min-width: 0; }
 .admin-item-name { font-size: 12px; font-weight: bold; color: var(--text); word-break: break-word; }
@@ -249,8 +251,11 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
 .admin-btn.ban { background: var(--danger); color: #fff; }
 .admin-btn.unban { background: var(--success); color: #fff; }
 .admin-btn.del { background: var(--danger); color: #fff; }
+.admin-btn.view { background: var(--primary); color: #fff; }
 .admin-section-title { font-size: 12px; font-weight: bold; color: var(--text-accent); margin-top: 4px; }
 .admin-empty { font-size: 11px; color: var(--text-muted); text-align: center; padding: 16px; }
+.report-item-clickable { cursor: pointer; }
+.report-item-clickable:hover .admin-item-name { color: var(--text-accent); text-decoration: underline; }
 
 .modal-small-overlay { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background: rgba(0,0,0,0.8); z-index: 20005; justify-content: center; align-items: center; padding: 16px; }
 .modal-small-overlay.show { display: flex; }
@@ -321,7 +326,7 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
   .toast { max-width: 100%; }
 }
 
-.confirm-overlay { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background-color: rgba(0,0,0,0.75); z-index: 20001; justify-content: center; align-items: center; padding: 16px; }
+.confirm-overlay { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; background-color: rgba(0,0,0,0.75); z-index: 99999; justify-content: center; align-items: center; padding: 16px; }
 .confirm-overlay.show { display: flex; }
 .confirm-card { background: var(--bg-card); border: 3px solid var(--border); border-radius: 16px; padding: 20px; width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 12px; box-shadow: 4px 4px 0px var(--border); animation: popIn 0.2s ease; text-align: center; }
 .confirm-title { font-size: 16px; font-weight: bold; color: var(--text-accent); font-family: 'Georgia', serif; font-style: italic; }
@@ -339,7 +344,7 @@ main { flex: 1; padding: 8px; overflow-y: auto; width: calc(100% - 75px); min-he
     <div class="ban-icon">⛔</div>
     <div class="ban-title">Cuenta baneada permanentemente</div>
     <div class="ban-reason" id="banReasonText"></div>
-    <button class="btn-primary" onclick="logoutUser()">Cerrar sesión</button>
+    <button class="btn-primary" onclick="logoutFromBan()">Cerrar sesión</button>
   </div>
 </div>
 
@@ -902,9 +907,10 @@ function openReportModal(targetType, targetId, targetUserId, targetHandle) {
   }
   const body =
     '<select id="reportReasonSelect">' +
-      '<option value="Contenido explícito">🔞 Contenido explícito</option>' +
-      '<option value="Acoso / Bullying">😠 Acoso / Bullying</option>' +
-      '<option value="Spam">📢 Spam</option>' +
+      '<option value="Contenido real explícito o violento">🔞 Contenido real explícito o violento</option>' +
+      '<option value="Contenido con menores/niños/animales">🚫 Contenido con menores/niños/animales</option>' +
+      '<option value="Acoso / Bullying / Doxxing">😠 Acoso / Bullying / Doxxing</option>' +
+      '<option value="Spam / Estafa">📢 Spam / Estafa</option>' +
       '<option value="Suplantación">🎭 Suplantación</option>' +
       '<option value="Otro">❓ Otro</option>' +
     '</select>' +
@@ -1177,6 +1183,12 @@ async function loginWithGoogle() {
     const { error } = await supabaseClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + window.location.pathname } });
     if (error) showError('loginError', error.message);
   } catch (err) { showError('loginError', err.message); }
+}
+async function logoutFromBan() {
+  if (realtimeChannel) { supabaseClient.removeChannel(realtimeChannel); realtimeChannel = null; }
+  if (notifChannel) { supabaseClient.removeChannel(notifChannel); notifChannel = null; }
+  await supabaseClient.auth.signOut();
+  window.location.reload();
 }
 async function logoutUser() {
   const ok = await showConfirm({ title: '🚪 Cerrar sesión', message: '¿Seguro que quieres cerrar sesión?', okText: 'Sí, salir' });
@@ -1957,7 +1969,6 @@ async function renderProfile(userId) {
   if (profileData.is_verified) verifiedBadge.classList.remove('hidden');
   else verifiedBadge.classList.add('hidden');
 
-  // 🆕 Botón pedir verificación: SOLO en el perfil de @scottwilh, para otros usuarios
   const verifyBtn = document.getElementById('requestVerifyBtn');
   const isCreatorProfile = String(profileData.username || '').toLowerCase() === '@scottwilh';
   if (!isOwn && isCreatorProfile && !isTargetBlocked) {
@@ -2296,7 +2307,7 @@ function renderAdminProfiles(c) {
       if (p.is_banned) badges += '<span class="admin-badge banned">BANEADO</span>';
       else if (p.suspended_until && Number(p.suspended_until) > Date.now()) badges += '<span class="admin-badge suspended">SUSPENDIDO</span>';
       return '<div class="admin-item">' +
-        '<div class="admin-item-row">' +
+        '<div class="admin-item-row clickable" onclick="openProfileFromAdmin(\'' + p.id + '\')">' +
           '<img class="admin-item-avatar" src="' + escapeHtml(p.avatar_url || DEFAULT_AVATAR) + '">' +
           '<div class="admin-item-info">' +
             '<div class="admin-item-name">' + escapeHtml(p.display_name || '') + ' (' + escapeHtml(p.username || '') + ')' + badges + '</div>' +
@@ -2320,7 +2331,7 @@ function renderAdminVerified(c) {
   if (verified.length === 0) { c.innerHTML = '<div class="admin-empty">Nadie verificado aún</div>'; return; }
   c.innerHTML = verified.map(function(p){
     return '<div class="admin-item">' +
-      '<div class="admin-item-row">' +
+      '<div class="admin-item-row clickable" onclick="openProfileFromAdmin(\'' + p.id + '\')">' +
         '<img class="admin-item-avatar" src="' + escapeHtml(p.avatar_url || DEFAULT_AVATAR) + '">' +
         '<div class="admin-item-info">' +
           '<div class="admin-item-name">' + escapeHtml(p.display_name || '') + ' (' + escapeHtml(p.username || '') + ') <span class="admin-badge verified">✓</span></div>' +
@@ -2338,12 +2349,13 @@ function renderAdminReports(c) {
   c.innerHTML = pending.map(function(r){
     const typeLabel = { post: '📝 Post', comment: '💬 Comentario', gallery: '🖼️ Galería', profile: '👤 Perfil' }[r.target_type] || r.target_type;
     return '<div class="admin-item">' +
-      '<div class="admin-item-info">' +
+      '<div class="admin-item-info report-item-clickable" onclick="goToReportedContent(' + r.id + ')">' +
         '<div class="admin-item-name">' + typeLabel + ' de ' + escapeHtml(r.target_author_handle || '?') + '</div>' +
         '<div class="admin-item-sub">Denunciado por ' + escapeHtml(r.reporter_handle || '?') + ' · ' + timeAgo(r.created_at) + '</div>' +
         '<div class="admin-item-sub">Motivo: ' + escapeHtml(r.reason || '') + '</div>' +
       '</div>' +
       '<div class="admin-actions">' +
+        '<button class="admin-btn view" onclick="goToReportedContent(' + r.id + ')">👁️ Ver contenido</button>' +
         '<button class="admin-btn del" onclick="adminDeleteReportedContent(' + r.id + ')">🗑️ Borrar contenido</button>' +
         (r.target_user_id ? '<button class="admin-btn suspend" onclick="adminOpenSuspend(\'' + r.target_user_id + '\')">⏸️ Suspender</button>' : '') +
         (r.target_user_id ? '<button class="admin-btn ban" onclick="adminBanUser(\'' + r.target_user_id + '\')">🚫 Banear</button>' : '') +
@@ -2351,6 +2363,74 @@ function renderAdminReports(c) {
       '</div>' +
     '</div>';
   }).join('');
+}
+
+// 🆕 Abrir perfil desde el panel
+async function openProfileFromAdmin(userId) {
+  if (!userId) return;
+  if (String(userId) === String(session.user.id)) {
+    goToMyProfile();
+    return;
+  }
+  viewingUserId = userId;
+  await renderProfile(userId);
+  showSection('perfil');
+}
+
+// 🆕 Ir directo al contenido denunciado
+async function goToReportedContent(reportId) {
+  const r = reportsList.find(function(x){ return Number(x.id) === Number(reportId); });
+  if (!r) { showToast('Denuncia no encontrada', 'error'); return; }
+  const tType = r.target_type;
+  const tId = r.target_id;
+
+  if (tType === 'profile') {
+    const targetUid = r.target_user_id || tId;
+    if (!targetUid) { showToast('No se encontró el perfil denunciado', 'warning'); return; }
+    await openProfileFromAdmin(targetUid);
+    return;
+  }
+
+  if (tType === 'post') {
+    let post = posts.find(function(p){ return String(p.id) === String(tId); });
+    if (!post) { await loadPosts(); post = posts.find(function(p){ return String(p.id) === String(tId); }); }
+    if (!post) { showToast('El post denunciado ya fue borrado 🗑️', 'warning'); return; }
+    await navigateToPost(post.id, null);
+    return;
+  }
+
+  if (tType === 'comment') {
+    // Buscar en todos los comentarios cargados el que coincide con el id
+    let targetComment = null;
+    let parentPostId = null;
+    for (const pid in allComments) {
+      const found = (allComments[pid] || []).find(function(c){ return String(c.id) === String(tId); });
+      if (found) { targetComment = found; parentPostId = pid; break; }
+    }
+    if (!targetComment) {
+      // Recargar comentarios por si acaso
+      await loadAllComments();
+      for (const pid in allComments) {
+        const found = (allComments[pid] || []).find(function(c){ return String(c.id) === String(tId); });
+        if (found) { targetComment = found; parentPostId = pid; break; }
+      }
+    }
+    if (!targetComment || !parentPostId) { showToast('El comentario denunciado ya no existe 🗑️', 'warning'); return; }
+    await navigateToPost(parentPostId, targetComment.id);
+    return;
+  }
+
+  if (tType === 'gallery') {
+    const item = gallery.find(function(g){ return String(g.id) === String(tId); });
+    if (!item) { await loadGallery(); }
+    const exists = gallery.some(function(g){ return String(g.id) === String(tId); });
+    if (!exists) { showToast('La imagen denunciada ya fue borrada 🗑️', 'warning'); return; }
+    showSection('galeria');
+    setTimeout(function(){ scrollAndHighlight('gallery-' + tId, 'highlight-target'); }, 200);
+    return;
+  }
+
+  showToast('Tipo de contenido no soportado', 'warning');
 }
 
 async function approveVerification(userId) {
@@ -2655,4 +2735,4 @@ supabaseClient.auth.onAuthStateChange(function(event, newSession){
 });
 </script>
 </body>
-  </html>
+</html>
