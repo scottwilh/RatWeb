@@ -1740,17 +1740,39 @@ async function toggleJoinForum(forumId) {
 }
 
 async function deleteForum(forumId) {
+  const forum = forums.find(function(f){ return String(f.id) === String(forumId); });
+  if (!forum) { showToast('Foro no encontrado', 'error'); return; }
+  const isCreator = String(forum.creator_id) === String(session.user.id);
+  const canDel = isCreator || isMineAdmin();
+  if (!canDel) { showToast('No tienes permiso para borrar este foro', 'warning'); return; }
+
   const ok = await showConfirm({ title: '🗑️ Borrar foro', message: '¿Borrar este foro y todos sus posts?', okText: 'Sí, borrar' });
   if (!ok) return;
-  await supabaseClient.from('posts').delete().eq('forum_id', forumId);
-  const { error } = await supabaseClient.from('forums').delete().eq('id', forumId);
-  if (error) { showToast('Error: ' + error.message, 'error'); return; }
-  if (String(currentForumId) === String(forumId)) {
-    currentForumId = null;
-    showSection('foros');
+
+  try {
+    // 1. Borrar posts del foro
+    const { error: postsErr } = await supabaseClient.from('posts').delete().eq('forum_id', forumId);
+    if (postsErr) throw postsErr;
+
+    // 2. Borrar el foro
+    const { error: forumErr } = await supabaseClient.from('forums').delete().eq('id', forumId);
+    if (forumErr) throw forumErr;
+
+    if (String(currentForumId) === String(forumId)) {
+      currentForumId = null;
+      showSection('foros');
+    }
+    await loadForums();
+    await loadPosts();
+    await loadAllComments();
+    renderForums();
+    renderPosts();
+    if (document.getElementById('perfil').classList.contains('active')) renderProfile(viewingUserId);
+    if (profile && profile.is_admin && document.getElementById('admin').classList.contains('active')) renderAdmin();
+    showToast('Foro borrado', 'success');
+  } catch (err) {
+    showToast('Error al borrar foro: ' + err.message, 'error');
   }
-  await loadForums(); await loadPosts(); renderForums();
-  showToast('Foro borrado', 'success');
 }
 
 async function openForum(forumId) {
@@ -2365,7 +2387,6 @@ function renderAdminReports(c) {
   }).join('');
 }
 
-// 🆕 Abrir perfil desde el panel
 async function openProfileFromAdmin(userId) {
   if (!userId) return;
   if (String(userId) === String(session.user.id)) {
@@ -2377,7 +2398,6 @@ async function openProfileFromAdmin(userId) {
   showSection('perfil');
 }
 
-// 🆕 Ir directo al contenido denunciado
 async function goToReportedContent(reportId) {
   const r = reportsList.find(function(x){ return Number(x.id) === Number(reportId); });
   if (!r) { showToast('Denuncia no encontrada', 'error'); return; }
@@ -2400,7 +2420,6 @@ async function goToReportedContent(reportId) {
   }
 
   if (tType === 'comment') {
-    // Buscar en todos los comentarios cargados el que coincide con el id
     let targetComment = null;
     let parentPostId = null;
     for (const pid in allComments) {
@@ -2408,7 +2427,6 @@ async function goToReportedContent(reportId) {
       if (found) { targetComment = found; parentPostId = pid; break; }
     }
     if (!targetComment) {
-      // Recargar comentarios por si acaso
       await loadAllComments();
       for (const pid in allComments) {
         const found = (allComments[pid] || []).find(function(c){ return String(c.id) === String(tId); });
@@ -2421,10 +2439,10 @@ async function goToReportedContent(reportId) {
   }
 
   if (tType === 'gallery') {
-    const item = gallery.find(function(g){ return String(g.id) === String(tId); });
-    if (!item) { await loadGallery(); }
     const exists = gallery.some(function(g){ return String(g.id) === String(tId); });
-    if (!exists) { showToast('La imagen denunciada ya fue borrada 🗑️', 'warning'); return; }
+    if (!exists) { await loadGallery(); }
+    const existsNow = gallery.some(function(g){ return String(g.id) === String(tId); });
+    if (!existsNow) { showToast('La imagen denunciada ya fue borrada 🗑️', 'warning'); return; }
     showSection('galeria');
     setTimeout(function(){ scrollAndHighlight('gallery-' + tId, 'highlight-target'); }, 200);
     return;
