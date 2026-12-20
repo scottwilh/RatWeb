@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acerca de RatWeb</title>
+  <style>
+    :root {
+      --bg: #171214;
+      --card: #1f171a;
+      --border: #4a353b;
+      --accent: #e598a4;
+      --text: #e8dede;
+      --muted: #b8a5a8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.7;
+      padding: 20px 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--accent);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-top: 26px;
+      margin-bottom: 12px;
+    }
+
+    .updated {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .updated strong {
+      font-weight: bold;
+    }
+
+    p {
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    li {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>🐭 Acerca de RatWeb</h1>
+
+    <p class="updated"><strong>Última actualización:</strong><br>Diciembre 2026</p>
+
+    <p>
+      Bienvenido a RatWeb. Esta página existe para contarte con total transparencia qué es este espacio, cómo lo hice y cuál es mi postura frente a la inteligencia artificial.
+    </p>
+
+    <h2>1. ¿Qué es RatWeb?</h2>
+    <ul>
+      <li>RatWeb es un proyecto personal e independiente hecho únicamente por mí; no hay una empresa ni un equipo detrás.</li>
+      <li>Está pensada como una comunidad para adolescentes y jóvenes (13+), enfocada en compartir gustos, ships, fanarts, dibujos, memes y charlas en un ambiente tranquilo.</li>
+    </ul>
+
+    <h2>2. ¿Cómo hice esta web?</h2>
+    <ul>
+      <li>No soy programador de carrera; para poder construir y darle forma a RatWeb, me apoyé en herramientas de inteligencia artificial únicamente para escribir y depurar parte del código técnico.</li>
+      <li>La idea, el diseño visual, las decisiones del proyecto y el mantenimiento de la página son completamente míos.</li>
+    </ul>
+
+    <h2>3. Mi postura sobre la IA generativa</h2>
+    <ul>
+      <li><strong>Sin bots ni contenido generado:</strong> En RatWeb no hay bots de IA generativa ni funciones automáticas que creen imágenes o textos por ti.</li>
+      <li><strong>Tus datos no entrenan modelos:</strong> Las publicaciones, dibujos, fotos de perfil y charlas que subas aquí <strong>no</strong> se venden ni se usan para entrenar ninguna inteligencia artificial. Quiero que este sea un espacio hecho para personas reales y para valorar el arte y el contenido humano.</li>
+    </ul>
+
+    <h2>4. Convivencia y feedback</h2>
+    <ul>
+      <li>Si tienes sugerencias constructivas o encuentras algún error técnico en la página, siempre son bienvenidas para seguir mejorándola.</li>
+      <li>Si el proyecto o su estilo no es lo tuyo, no pasa nada: puedes pasar de largo. No tolero el acoso ni los ataques gratuitos dentro de la comunidad.</li>
+    </ul>
+
+    <h2>5. Contacto</h2>
+    <p>
+      Si tienes dudas, quieres reportar algún problema o necesitas información sobre tu cuenta, puedes escribirme a: <a href="mailto:enchiladaconqueso@gmail.">enchiladaconqueso@gmail.com</a>.
+    </p>
+
+    <footer class="footer">
+      <a href="terminos.html">Términos del Servicio</a> ·
+      <a href="privacidad.html">Política de Privacidad</a>
+    </footer>
+  </main>
+</body>
+</html>
